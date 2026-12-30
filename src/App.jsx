@@ -4,6 +4,8 @@ import Layout from './components/Layout';
 import { practices } from './content/practices';
 import { PRACTICES_PATH, practicePath } from './content/site';
 import AboutPage from './pages/AboutPage';
+import AlliedPage from './pages/AlliedPage';
+import ApproachPage from './pages/ApproachPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import FounderPage from './pages/FounderPage';
@@ -12,6 +14,7 @@ import NotFoundPage from './pages/NotFoundPage';
 import PendingPage from './pages/PendingPage';
 import PracticeAreasPage from './pages/PracticeAreasPage';
 import PracticePage from './pages/PracticePage';
+import SectorsPage from './pages/SectorsPage';
 
 const App = () => (
   <BrowserRouter>
@@ -20,7 +23,7 @@ const App = () => (
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/founder" element={<FounderPage />} />
-        <Route path="/our-approach" element={<PendingPage eyebrow="The Firm" title="Our Approach" />} />
+        <Route path="/our-approach" element={<ApproachPage />} />
         <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
         {practices.map((practice) => (
           <Route
@@ -29,11 +32,8 @@ const App = () => (
             element={<PracticePage practice={practice} />}
           />
         ))}
-        <Route
-          path="/allied-capabilities"
-          element={<PendingPage eyebrow="Practice Areas" title="Allied Capabilities" />}
-        />
-        <Route path="/sectors" element={<PendingPage eyebrow="Sectors" title="Sectors We Serve" />} />
+        <Route path="/allied-capabilities" element={<AlliedPage />} />
+        <Route path="/sectors" element={<SectorsPage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/disclaimer" element={<PendingPage eyebrow="Legal" title="Disclaimer" />} />

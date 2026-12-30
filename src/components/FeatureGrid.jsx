@@ -1,5 +1,6 @@
-const FeatureGrid = ({ items, numbered = false }) => {
+const FeatureGrid = ({ items, numbered = false, heading = 'h3' }) => {
   const List = numbered ? 'ol' : 'ul';
+  const Heading = heading;
 
   return (
     <List className={`feature-grid feature-grid-${items.length}`}>
@@ -10,7 +11,7 @@ const FeatureGrid = ({ items, numbered = false }) => {
               {index + 1}
             </span>
           )}
-          <h3 className="card-title">{title}</h3>
+          <Heading className="card-title">{title}</Heading>
           <p>{text}</p>
         </li>
       ))}

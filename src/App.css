@@ -501,6 +501,10 @@ a {
   grid-template-columns: repeat(4, 1fr);
 }
 
+.feature-grid-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .feature-grid-5 {
   grid-template-columns: repeat(6, 1fr);
 }
@@ -542,6 +546,16 @@ a {
 
 .practice-card a:hover {
   color: var(--brand-strong);
+}
+
+.sector-grid > li {
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.section .list-card h2 {
+  margin: 0 0 14px;
+  font-size: 24px;
 }
 
 .practice-more {
@@ -725,7 +739,7 @@ a {
   gap: 4px;
 }
 
-.founder-meta h3 {
+.founder-name {
   margin: 0;
   font-size: 22px;
   font-family: 'Playfair Display', 'Times New Roman', serif;
@@ -757,7 +771,6 @@ a {
 }
 
 .vault-launch-card {
-  margin-top: 18px;
   padding: 28px;
   background: linear-gradient(145deg, rgba(239, 247, 254, 0.9), rgba(229, 241, 251, 0.78));
   border-color: rgba(31, 142, 194, 0.2);
@@ -806,7 +819,7 @@ a {
   font-size: 12px;
 }
 
-.vault-launch-card h3 {
+.vault-launch-card h2 {
   margin: 14px 0 10px;
   font-family: 'Playfair Display', 'Times New Roman', serif;
   color: var(--ink);
@@ -1381,6 +1394,7 @@ a {
   }
 
   .practice-grid,
+  .feature-grid-6,
   .feature-grid-4,
   .feature-grid-5 {
     grid-template-columns: repeat(2, 1fr);
@@ -1488,7 +1502,7 @@ a {
     border-radius: 16px;
   }
 
-  .vault-launch-card h3 {
+  .vault-launch-card h2 {
     font-size: 24px;
   }
 
