@@ -14,7 +14,7 @@ const AboutPage = () => (
     />
     <section className="section">
       <div className="container">
-        <PageHeader eyebrow="About the Firm" title={about.title}>
+        <PageHeader title={about.title} accent={about.accent}>
           <p>{about.body}</p>
         </PageHeader>
       </div>

@@ -17,7 +17,7 @@ const PracticeAreasPage = () => (
     />
     <section className="section">
       <div className="container">
-        <PageHeader eyebrow="Practice Areas" title={practiceIndex.title}>
+        <PageHeader title={practiceIndex.title}>
           <p>{practiceIndex.body}</p>
         </PageHeader>
         <ul className="practice-grid">

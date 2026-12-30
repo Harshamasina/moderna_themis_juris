@@ -10,7 +10,7 @@
   --card: #fbfcfb;
   --ink: #0d1a26;
   --ink-2: #2f3d4b;
-  --ink-3: #56657a;
+  --ink-3: #4c5a6e;
   --rule: #d6dbdb;
   --rule-strong: #bfc6c9;
   --night: #05111a;
@@ -151,7 +151,34 @@ section:focus {
   transform: none;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ---------- Layout ---------- */
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Themis stands behind the content on every page. The hero covers her with its own ground. */
+.backdrop {
+  position: fixed;
+  top: 6rem;
+  right: clamp(-3rem, 2vw, 4rem);
+  bottom: 1.5rem;
+  z-index: -1;
+  width: min(46vw, 40rem);
+  background: url('./assets/themis.svg') right bottom / contain no-repeat;
+  opacity: 0.13;
+  pointer-events: none;
+}
 
 .page {
   padding-top: 5.25rem;
@@ -192,6 +219,10 @@ main > .section:first-child {
   scroll-margin-top: 5.25rem;
 }
 
+.section:not(.section-panel, .section-dark) + .section[id]:not(.section-panel, .section-dark) {
+  scroll-margin-top: 7rem;
+}
+
 .section-panel,
 .section-dark {
   margin-inline: var(--bleed);
@@ -219,42 +250,6 @@ main > .section:first-child {
 
 .section-dark :focus-visible {
   outline-color: #fff;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 1.25rem;
-  font: 0.72rem / 1.4 var(--mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-
-.eyebrow::before {
-  content: '';
-  flex-shrink: 0;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-a.eyebrow {
-  transition: color 0.2s ease;
-}
-
-a.eyebrow:hover {
-  color: var(--accent);
-}
-
-.section-dark .eyebrow {
-  color: rgb(255 255 255 / 0.75);
-}
-
-.section-dark .eyebrow::before {
-  background: #fff;
 }
 
 .lede {
@@ -604,7 +599,14 @@ a.eyebrow:hover {
 /* ---------- Hero ---------- */
 
 .hero {
-  padding-block: clamp(1.5rem, 0.5rem + 4vw, 3.5rem) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  margin-top: -5.25rem;
+  padding-block: calc(5.25rem + clamp(1.5rem, 0.5rem + 4vw, 3.5rem)) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  background: radial-gradient(
+      50rem 34rem at 10% -10%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 62%
+    )
+    no-repeat var(--canvas);
 }
 
 .hero-grid {
@@ -730,20 +732,6 @@ a.eyebrow:hover {
   background: #7cc4ea;
 }
 
-.quote-featured .container {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 3rem;
-  align-items: center;
-}
-
-.quote-figure {
-  width: 240px;
-  height: auto;
-  margin-bottom: calc(var(--section) * -1);
-  align-self: end;
-}
-
 .maxim {
   text-align: center;
 }
@@ -792,7 +780,8 @@ a.eyebrow:hover {
 }
 
 .maxim + .closing-line,
-.quote-section + .closing-line {
+.quote-section + .closing-line,
+.invention + .closing-line {
   padding-top: 0;
 }
 
@@ -801,6 +790,16 @@ a.eyebrow:hover {
 .aside-grid {
   display: grid;
   gap: 2rem;
+}
+
+.approach-expect {
+  margin-top: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+}
+
+.approach-expect h3 {
+  font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
 }
 
 .ledger > li {
@@ -1041,7 +1040,8 @@ a.eyebrow:hover {
   }
 
   .feature-grid > li:hover,
-  .practice-card:hover {
+  .practice-card:hover,
+  .invention-card:hover {
     transform: translateY(-4px);
     border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
     box-shadow: var(--shadow-hover);
@@ -1140,19 +1140,39 @@ a.eyebrow:hover {
   display: block;
 }
 
-.vault-launch-card {
+/* ---------- Design Your Invention ---------- */
+
+.invention-card {
   padding: clamp(1.5rem, 1rem + 2.4vw, 3rem);
   background: linear-gradient(120deg, var(--card) 40%, var(--accent-soft));
+  transition: transform 0.26s var(--ease), border-color 0.26s ease, box-shadow 0.26s ease;
 }
 
-.vault-launch-card h2 {
-  max-width: 24ch;
-  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.5rem);
+.invention-card h2 {
+  max-width: 20ch;
+  font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.6rem);
 }
 
-.vault-launch-card p:not(.eyebrow) {
-  max-width: 68ch;
+.invention-card h2 + p {
+  max-width: 62ch;
   margin-top: 1.25rem;
+}
+
+.invention-link {
+  margin-top: 1.75rem;
+}
+
+/* The whole card opens the link. */
+.invention-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-card);
+}
+
+/* A moving button would drag the card-wide link area with it. */
+.invention-link.primary-cta:hover {
+  transform: none;
 }
 
 /* ---------- Careers ---------- */
@@ -1419,7 +1439,14 @@ body:has(.disclaimer-dialog[open]) {
     align-items: start;
   }
 
-  .aside-grid > h2 {
+  .invention-card-detailed {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .aside-grid > :first-child {
     position: sticky;
     top: 7rem;
   }
@@ -1515,6 +1542,10 @@ body:has(.disclaimer-dialog[open]) {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .invention-card .ledger {
+    margin-top: 2rem;
+  }
+
   .hero-grid {
     gap: 2.5rem;
   }
@@ -1545,14 +1576,6 @@ body:has(.disclaimer-dialog[open]) {
     grid-template-columns: 1fr;
   }
 
-  .quote-featured .container {
-    gap: 1.5rem;
-  }
-
-  .quote-figure {
-    width: 170px;
-  }
-
   .footer-grid {
     grid-template-columns: 1fr 1fr;
     gap: 2.5rem;
@@ -1566,6 +1589,15 @@ body:has(.disclaimer-dialog[open]) {
 /* ---------- Phones ---------- */
 
 @media (max-width: 600px) {
+  .backdrop {
+    top: auto;
+    right: -14vw;
+    bottom: 1rem;
+    width: 82vw;
+    height: 58vh;
+    opacity: 0.11;
+  }
+
   .practice-grid,
   .feature-grid {
     grid-template-columns: 1fr;
@@ -1585,16 +1617,6 @@ body:has(.disclaimer-dialog[open]) {
 
   .quote-mark {
     display: block;
-  }
-
-  .quote-featured .container {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .quote-figure {
-    width: 150px;
-    justify-self: end;
-    margin-top: -1rem;
   }
 
   .ledger > li {

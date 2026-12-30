@@ -8,7 +8,6 @@ const NotFoundPage = () => (
     <SEO title="Page not found" description="This page could not be found." noindex />
     <div className="container">
       <PageHeader
-        eyebrow="Error 404"
         title="Page not found"
         lede="The address may be mistyped, or the page may have moved."
       />

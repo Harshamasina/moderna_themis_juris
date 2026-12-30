@@ -25,7 +25,7 @@ export const approach = {
   expectations: [
     'A named person who answers the phone and owns the outcome.',
     'Acknowledgement of any communication within one working day.',
-    'Written advice in writing — not a conclusion recalled from a call.',
+    'Written advice in writing: not a conclusion recalled from a call.',
     'Bad news early. We would rather lose an instruction than defer an unwelcome assessment.',
   ],
   maxim: {

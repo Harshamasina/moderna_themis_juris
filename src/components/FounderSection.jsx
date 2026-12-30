@@ -7,7 +7,7 @@ import SectionHeader from './SectionHeader';
 const FounderSection = () => (
   <section id="founder" tabIndex={-1} className="section">
     <div className="container">
-      <SectionHeader eyebrow="Founder &amp; Leadership" title={founder.title} />
+      <SectionHeader title={founder.title} accent={founder.accent} />
       <FounderProfile>
         <Link className="ghost-cta" to="/founder">
           View full profile

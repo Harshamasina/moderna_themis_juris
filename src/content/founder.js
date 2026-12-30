@@ -1,5 +1,6 @@
 export const founder = {
-  title: 'Mahesh Kandula — Scientist. Inventor. Advocate.',
+  title: 'Mahesh Kandula',
+  accent: 'Scientist. Inventor. Advocate.',
   body: 'Mahesh Kandula works where life sciences innovation meets complex corporate transactions. As a scientist and founder he is the sole inventor of more than one hundred novel drug molecules, with programmes taken from discovery into clinical trials and patent filings across seventeen jurisdictions. In parallel he has led mergers and acquisitions, court-based restructuring, private equity investment and cross-border joint ventures. He read law formally after two decades in industry. That combination is the firm’s founding proposition: counsel who has built the asset being protected and signed the documents now being drafted.',
   quote: {
     text: 'It shall be the duty of every citizen of India to develop the scientific temper, humanism and the spirit of inquiry and reform.',

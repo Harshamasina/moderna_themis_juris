@@ -1,6 +1,6 @@
 export const contact = {
   title: 'Ready for decisive legal guidance?',
-  intro: 'Partner with a firm that understands the full lifecycle of your matter — commercial, regulatory and contentious. Share it with us and we will respond with a focused plan and timelines.',
+  intro: 'Partner with a firm that understands the full lifecycle of your matter: commercial, regulatory and contentious. Share it with us and we will respond with a focused plan and timelines.',
   office: 'Hyderabad, Telangana, India',
   include: [
     'A short description of the matter and what you want to achieve.',

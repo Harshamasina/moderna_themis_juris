@@ -1,12 +1,14 @@
-// "Main — rest" is set on two lines, the rest in the accent italic.
-const Title = ({ text }) => {
-  const [main, rest] = text.split(' — ');
-  if (!rest) return text;
-  return (
-    <>
-      {main} <em>{rest}</em>
-    </>
-  );
-};
+// The accent part of a heading is set in blue italics.
+const Title = ({ text, accent }) => (
+  <>
+    {text}
+    {accent && (
+      <>
+        {' '}
+        <em>{accent}</em>
+      </>
+    )}
+  </>
+);
 
 export default Title;

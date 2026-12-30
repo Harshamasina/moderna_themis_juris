@@ -13,7 +13,7 @@ const DisclaimerPage = () => {
         description="Disclaimer for the Moderna Themis Juris website, in line with the rules of the Bar Council of India."
       />
       <div className="container">
-        <PageHeader eyebrow="Legal" title="Disclaimer">
+        <PageHeader title="Disclaimer">
           {disclaimer.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

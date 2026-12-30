@@ -1,13 +1,10 @@
 import Title from './Title';
 
-const SectionHeader = ({ eyebrow, title, children }) => (
+const SectionHeader = ({ title, accent, children }) => (
   <header className="section-header" data-reveal>
-    <div>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2>
-        <Title text={title} />
-      </h2>
-    </div>
+    <h2>
+      <Title text={title} accent={accent} />
+    </h2>
     {children && <p>{children}</p>}
   </header>
 );

@@ -1,5 +1,6 @@
 export const about = {
-  title: 'A law firm built backwards — from the problem to the statute',
+  title: 'A law firm built backwards',
+  accent: 'from the problem to the statute',
   body: 'Moderna Themis Juris began as a legal research practice for India’s most regulated industries: hospitals, preventive care, food businesses and pharmaceutical innovators. Those clients needed someone who could read a licence condition and a patent specification, and then say what to do on Monday. That work pulled the firm outward. A client with a licence question also has a shareholders’ agreement, a dishonoured cheque and a defective title. We are a full-service firm because our clients are full-service problems.',
   quote: {
     text: 'The rule of law is the antithesis of arbitrariness.',

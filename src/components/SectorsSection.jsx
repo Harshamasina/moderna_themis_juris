@@ -31,7 +31,7 @@ const icons = [
 const SectorsSection = () => (
   <section id="sectors" tabIndex={-1} className="section">
     <div className="container">
-      <SectionHeader eyebrow="Sectors" title="Sectors We Serve">
+      <SectionHeader title="Sectors We Serve">
         {sectors.intro}
       </SectionHeader>
       <ul className="sector-list" data-reveal>

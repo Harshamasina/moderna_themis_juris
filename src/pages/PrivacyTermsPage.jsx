@@ -11,7 +11,7 @@ const PrivacyTermsPage = () => (
     />
     <section className="section">
       <div className="container">
-        <PageHeader eyebrow="Legal" title="Privacy Policy & Terms of Use" />
+        <PageHeader title="Privacy Policy & Terms of Use" />
       </div>
     </section>
     <LedgerSection title="Privacy" items={privacy} panel />

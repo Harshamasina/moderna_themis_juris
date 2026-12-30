@@ -7,7 +7,6 @@ const ContactSection = () => (
   <section id="contact" tabIndex={-1} className="section section-dark contact">
     <div className="container contact-grid">
       <div>
-        <p className="eyebrow">Contact</p>
         <h2>{contact.title}</h2>
         <p className="contact-intro">{contact.intro}</p>
         <dl className="contact-details">

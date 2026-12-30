@@ -19,7 +19,7 @@ const CareersPage = () => {
       />
       <section className="section">
         <div className="container">
-          <PageHeader eyebrow="Careers" title={careers.title}>
+          <PageHeader title={careers.title}>
             <p>
               {careers.intro} To apply, email your CV to{' '}
               <a href={`mailto:${CONTACT_EMAIL}`} className="primary-link">

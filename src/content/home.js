@@ -1,6 +1,6 @@
 export const home = {
   intro:
-    'A full-service law firm advising companies, founders, institutions and families across company law, civil litigation, intellectual property, taxation, property, succession, banking, contracts and mergers and acquisitions. We read the statute, the record and the science behind it — and we draft to be enforced.',
+    'A full-service law firm advising companies, founders, institutions and families across company law, civil litigation, intellectual property, taxation, property, succession, banking, contracts and mergers and acquisitions. We read the statute, the record and the science behind it, and we draft to be enforced.',
   // Each label opens the practice page with this slug.
   highlights: [
     { label: 'Company Law & NCLT', slug: 'company-law' },
@@ -38,18 +38,6 @@ export const home = {
     {
       title: 'Clear engagement',
       text: 'Scope, fee, named owner and reporting agreed before work begins.',
-    },
-  ],
-  process: [
-    { title: 'Intake', text: 'The matter reduced to the questions that will decide it.' },
-    { title: 'Research', text: 'Statute, rules and precedent, with the risk stated plainly.' },
-    {
-      title: 'Execution',
-      text: 'Drafting, filing, negotiation or appearance, against dated milestones.',
-    },
-    {
-      title: 'Review',
-      text: 'We hold the file after closing, because documents are tested later.',
     },
   ],
   maxim: {

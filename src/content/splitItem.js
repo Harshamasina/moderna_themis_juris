@@ -1,6 +1,6 @@
-const SEPARATOR = /^(.+?)(?: — |: |\. (?=[A-Z]))(.+)$/;
+const SEPARATOR = /^(.+?)(?:: |\. (?=[A-Z]))(.+)$/;
 
-// Turns a line such as "Term — detail." into a title and its detail.
+// Turns a line such as "Term: detail." into a title and its detail.
 export const splitItem = (line) => {
   const match = line.match(SEPARATOR);
   if (!match) return { title: line.replace(/\.$/, '') };

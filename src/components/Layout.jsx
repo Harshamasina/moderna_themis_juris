@@ -86,6 +86,7 @@ const Layout = () => {
         Skip to content
       </a>
       {!declined && <Navbar key={pathname} />}
+      <div className="backdrop" aria-hidden="true" />
       <div className="page">
         <main ref={mainRef} id="main" tabIndex={-1}>
           <Outlet context={{ declined, onAgree: agree }} />

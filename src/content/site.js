@@ -9,6 +9,7 @@ export const PRACTICES_PATH = '/practice-areas';
 // Sections of the home page.
 export const CONTACT_PATH = '/#contact';
 export const SECTORS_PATH = '/#sectors';
+export const APPROACH_PATH = '/#approach';
 
 export const practicePath = (slug) => `${PRACTICES_PATH}/${slug}`;
 
@@ -19,7 +20,6 @@ export const navigation = [
     links: [
       { to: '/about', label: 'About the Firm' },
       { to: '/founder', label: 'Founder & Leadership' },
-      { to: '/our-approach', label: 'Our Approach' },
     ],
   },
   {
@@ -32,6 +32,7 @@ export const navigation = [
       { to: '/allied-capabilities', label: 'Allied Capabilities' },
     ],
   },
+  { to: APPROACH_PATH, label: 'Our Approach' },
   { to: SECTORS_PATH, label: 'Sectors' },
   { to: '/careers', label: 'Careers' },
 ];
@@ -42,7 +43,7 @@ export const footerLinks = [
   { to: PRACTICES_PATH, label: 'Practice Areas' },
   { to: '/allied-capabilities', label: 'Allied Capabilities' },
   { to: SECTORS_PATH, label: 'Sectors We Serve' },
-  { to: '/our-approach', label: 'Our Approach' },
+  { to: APPROACH_PATH, label: 'Our Approach' },
   { to: '/careers', label: 'Careers' },
   { to: CONTACT_PATH, label: 'Contact' },
 ];

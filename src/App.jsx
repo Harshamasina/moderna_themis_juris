@@ -2,10 +2,15 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import { practices } from './content/practices';
-import { CONTACT_PATH, PRACTICES_PATH, SECTORS_PATH, practicePath } from './content/site';
+import {
+  APPROACH_PATH,
+  CONTACT_PATH,
+  PRACTICES_PATH,
+  SECTORS_PATH,
+  practicePath,
+} from './content/site';
 import AboutPage from './pages/AboutPage';
 import AlliedPage from './pages/AlliedPage';
-import ApproachPage from './pages/ApproachPage';
 import CareersPage from './pages/CareersPage';
 import DisclaimerPage from './pages/DisclaimerPage';
 import FounderPage from './pages/FounderPage';
@@ -22,7 +27,7 @@ const App = () => (
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/founder" element={<FounderPage />} />
-        <Route path="/our-approach" element={<ApproachPage />} />
+        <Route path="/our-approach" element={<Navigate to={APPROACH_PATH} replace />} />
         <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
         {practices.map((practice) => (
           <Route

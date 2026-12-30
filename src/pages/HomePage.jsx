@@ -1,3 +1,4 @@
+import ApproachSection from '../components/ApproachSection';
 import ContactSection from '../components/ContactSection';
 import FeatureGrid from '../components/FeatureGrid';
 import FounderSection from '../components/FounderSection';
@@ -7,6 +8,7 @@ import Quote from '../components/Quote';
 import SectionHeader from '../components/SectionHeader';
 import SectorsSection from '../components/SectorsSection';
 import SEO from '../components/SEO';
+import { approach } from '../content/approach';
 import { home } from '../content/home';
 
 const HomePage = () => (
@@ -24,12 +26,8 @@ const HomePage = () => (
       </div>
     </section>
     <FounderSection />
-    <section className="section section-panel">
-      <div className="container">
-        <SectionHeader title="How we work" />
-        <FeatureGrid items={home.process} numbered />
-      </div>
-    </section>
+    <ApproachSection />
+    <Maxim {...approach.maxim} />
     <SectorsSection />
     <Maxim {...home.maxim} />
     <ContactSection />

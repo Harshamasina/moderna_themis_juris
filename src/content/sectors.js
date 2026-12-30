@@ -1,7 +1,7 @@
 export const sectors = {
   intro: 'Industry knowledge is not a credential. It is a shorter learning curve.',
   items: [
-    'Pharmaceuticals and biotechnology — discovery, development, manufacture and licensing.',
+    'Pharmaceuticals and biotechnology: discovery, development, manufacture and licensing.',
     'Hospitals, clinics and preventive care providers.',
     'Medical devices, diagnostics and digital health.',
     'Food, beverages, nutraceuticals and FMCG.',

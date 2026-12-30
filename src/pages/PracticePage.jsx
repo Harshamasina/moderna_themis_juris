@@ -1,13 +1,13 @@
 import ContactPrompt from '../components/ContactPrompt';
+import InventionCard from '../components/InventionCard';
 import LedgerSection from '../components/LedgerSection';
 import Maxim from '../components/Maxim';
 import PageHeader from '../components/PageHeader';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
-import { PRACTICES_PATH } from '../content/site';
 
 const PracticePage = ({ practice }) => {
-  const { title, tagline, quote, body, services, secondQuote, maxim, closing } = practice;
+  const { title, tagline, quote, body, services, secondQuote, maxim, closing, showInvention } = practice;
 
   return (
     <>
@@ -17,18 +17,14 @@ const PracticePage = ({ practice }) => {
       />
       <section className="section">
         <div className="container">
-          <PageHeader
-            eyebrow="Practice Areas"
-            eyebrowTo={PRACTICES_PATH}
-            title={title}
-            lede={tagline}
-          >
+          <PageHeader title={title} lede={tagline}>
             <p>{body}</p>
           </PageHeader>
         </div>
       </section>
       <Quote {...quote} />
       <LedgerSection title="What we do" items={services} numbered panel />
+      {showInvention && <InventionCard detailed />}
       {secondQuote && <Quote {...secondQuote} />}
       {maxim && <Maxim {...maxim} />}
       <p className="closing-line">{closing}</p>
