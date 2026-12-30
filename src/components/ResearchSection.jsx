@@ -46,7 +46,7 @@ const ResearchSection = () => {
     <section id="research" className="section">
       <div className="section-heading">
         <div className="eyebrow">Research Areas</div>
-        <h2>Focused expertise for highly regulated sectors</h2>
+        <h1>Focused expertise for highly regulated sectors</h1>
         <p className="section-subtitle">
           Deep experience across healthcare, pharmaceuticals, food safety, and
           consumer protection to keep your business compliant and resilient.

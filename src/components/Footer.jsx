@@ -1,54 +1,50 @@
+import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
+import { CONTACT_EMAIL, footerLinks, legalLinks } from '../content/site';
 
-const quickLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Founder', href: '#founder' },
-  { label: 'Research Areas', href: '#research' },
-  { label: 'Compliance', href: '#compliance' },
-  { label: 'Training', href: '#training' },
-  { label: 'Careers', href: '#careers' },
-  { label: 'Contact', href: '#contact' },
-];
-
-const Footer = () => {
-  return (
-    <footer className="site-footer" role="contentinfo">
-      <div className="footer-shell glass-panel">
-        <div className="footer-grid">
-          <div className="footer-brand">
-            <img src={logo} alt="Themis holding scales" className="footer-logo" />
-            <div className="footer-brand-copy">
-              <h4>Moderna Themis Juris</h4>
-              <p>
-                Integrated legal research, advisory, and compliance partners for healthcare,
-                pharmaceutical, and food enterprises operating across India.
-              </p>
-            </div>
-          </div>
-          <div className="footer-links">
-            <h5>Navigate</h5>
-            <ul>
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="footer-contact">
-            <h5>Connect</h5>
-            <a href="mailto:info@modernathemisjurisopc.com" className="footer-contact-link">
-              info@modernathemisjurisopc.com
-            </a>
-            <span className="footer-pill">Strategic advisory • Compliance programs • Litigation</span>
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="footer-shell glass-panel">
+      <div className="footer-grid">
+        <div className="footer-brand">
+          <img src={logo} alt="" className="footer-logo" />
+          <div className="footer-brand-copy">
+            <h2>Moderna Themis Juris</h2>
+            <p>
+              A full-service law firm advising companies, founders, institutions and families.
+            </p>
           </div>
         </div>
-        <div className="footer-meta">
-          <span>© {new Date().getFullYear()} Moderna Themis Juris OPC.</span>
+        <nav className="footer-links" aria-label="Footer">
+          <h3>Navigate</h3>
+          <ul>
+            {footerLinks.map((link) => (
+              <li key={link.to}>
+                <Link to={link.to}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="footer-contact">
+          <h3>Connect</h3>
+          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-contact-link">
+            {CONTACT_EMAIL}
+          </a>
+          <span>Hyderabad, Telangana, India</span>
         </div>
       </div>
-    </footer>
-  );
-};
+      <div className="footer-meta">
+        <span>© {new Date().getFullYear()} Moderna Themis Juris OPC.</span>
+        <ul className="footer-legal">
+          {legalLinks.map((link) => (
+            <li key={link.to}>
+              <Link to={link.to}>{link.label}</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

@@ -3,7 +3,7 @@ const FounderSection = () => {
     <section id="founder" className="section">
       <div className="section-heading">
         <div className="eyebrow">Founder</div>
-        <h2>Leadership rooted in science and strategy</h2>
+        <h1>Leadership rooted in science and strategy</h1>
         <p className="section-subtitle">
           Translating deep research pedigree into decisive corporate execution for regulated industries.
         </p>

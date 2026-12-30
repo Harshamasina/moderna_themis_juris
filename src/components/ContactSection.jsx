@@ -4,7 +4,7 @@ const ContactSection = () => {
       <div className="contact-left">
         <div className="section-heading contact-heading">
           <div className="eyebrow">Contact</div>
-          <h2>Ready for decisive legal guidance?</h2>
+          <h1>Ready for decisive legal guidance?</h1>
           <p className="section-subtitle">
             Partner with a firm that understands the full lifecycle of healthcare, food, and pharmaceutical regulations.
           </p>

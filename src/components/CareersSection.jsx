@@ -50,7 +50,7 @@ const CareersSection = () => {
     <section id="careers" className="section careers-section">
       <div className="section-heading">
         <div className="eyebrow">Careers</div>
-        <h2>Build with a research-first legal team</h2>
+        <h1>Build with a research-first legal team</h1>
         <p className="section-subtitle">
           Join a practice that blends rigorous legal research with decisive execution across health, food, and corporate matters.
         </p>

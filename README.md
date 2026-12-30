@@ -1,6 +1,6 @@
 # Moderna Themis Juris Web Application
 
-A modern single-page experience for Moderna Themis Juris OPC, highlighting legal research, compliance, and advisory capabilities across healthcare, pharmaceutical, food safety, and consumer protection sectors. The UI uses glassmorphism, responsive layout patterns, and SEO best practices to keep the experience crisp on every device.
+The multi-page website of Moderna Themis Juris OPC, a full-service law firm. The UI uses glassmorphism, responsive layout patterns, and SEO best practices to keep the experience crisp on every device.
 
 ## Tech Stack
 
@@ -24,6 +24,16 @@ npm run build
 ```
 
 This outputs a fully optimized bundle in `/dist`, ready to deploy on any static host.
+
+## Hosting
+
+Routes are resolved in the browser, so the host must serve `index.html` for every path. On S3 + CloudFront, add custom error responses for **403** and **404** (Error pages tab): response page path `/index.html`, HTTP response code `200`, error caching minimum TTL `0`. After each upload, invalidate `/*`.
+
+## Structure
+
+- `src/content/` – page copy, routes and navigation links
+- `src/pages/` – one component per page
+- `src/components/` – shared layout and UI
 
 ## Contact
 

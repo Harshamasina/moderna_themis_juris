@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
+import { PRACTICES_PATH } from '../content/site';
 
 const HeroSection = () => {
   return (
@@ -21,9 +23,9 @@ const HeroSection = () => {
               {/* <a className="primary-cta" href="mailto:info@modernathemisjurisopc.com">
                 Schedule a Consultation
               </a> */}
-              <a className="primary-cta" href="#research">
-                View Research Areas
-              </a>
+              <Link className="primary-cta" to={PRACTICES_PATH}>
+                Explore Practice Areas
+              </Link>
             </div>
             <div className="hero-highlights">
               <div className="pill">Healthcare & Pharmaceuticals</div>

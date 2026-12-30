@@ -1,90 +1,130 @@
-import { useEffect, useState } from 'react';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useEffect, useRef, useState } from 'react';
+import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import logo from '../assets/logo_fav.png';
-import { Link } from 'react-router-dom';
+import { navigation } from '../content/site';
 
-const navLinks = [
-  { id: 'about', label: 'About' },
-  {id: 'founder', label: 'Founder'},
-  // {id: 'research', label: 'Research Areas'},
-  { id: 'compliance', label: 'Compliance' },
-  { id: 'careers', label: 'Careers' },
-  { id: 'contact', label: 'Contact' },
-];
+const isGroupActive = (group, pathname) =>
+  group.links.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
 
 const Navbar = () => {
+  const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openGroup, setOpenGroup] = useState(null);
+  const headerRef = useRef(null);
+
+  const closeAll = () => {
+    setMenuOpen(false);
+    setOpenGroup(null);
+  };
 
   useEffect(() => {
-    const closeMenu = () => setMenuOpen(false);
     const handleKey = (event) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
+      if (event.key !== 'Escape') return;
+      // Return focus to the control that owns the menu being closed.
+      const active = document.activeElement;
+      if (headerRef.current?.contains(active)) {
+        const groupToggle = active.closest('.nav-group')?.querySelector('.nav-group-toggle');
+        const menuToggle = headerRef.current.querySelector('.menu-toggle');
+        (menuToggle?.offsetParent ? menuToggle : groupToggle)?.focus();
       }
+      closeAll();
     };
+    const handleOutside = (event) => {
+      if (!headerRef.current?.contains(event.target)) closeAll();
+    };
+    const desktop = window.matchMedia('(min-width: 901px)');
 
-    window.addEventListener('resize', closeMenu);
-    window.addEventListener('keyup', handleKey);
+    window.addEventListener('keydown', handleKey);
+    document.addEventListener('pointerdown', handleOutside);
+    desktop.addEventListener('change', closeAll);
     return () => {
-      window.removeEventListener('resize', closeMenu);
-      window.removeEventListener('keyup', handleKey);
+      window.removeEventListener('keydown', handleKey);
+      document.removeEventListener('pointerdown', handleOutside);
+      desktop.removeEventListener('change', closeAll);
     };
   }, []);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    setMenuOpen(false);
+  const handleBlur = (event) => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) closeAll();
+  };
+
+  // Desktop only: collapsing a mobile group mid-tap would shift the next target away.
+  const handleGroupBlur = (event) => {
+    if (menuOpen || !event.relatedTarget) return;
+    if (!event.currentTarget.contains(event.relatedTarget)) setOpenGroup(null);
   };
 
   return (
-    <header className="nav-bar glass-panel">
-      <Link>
-        <div className="nav-brand">
-          <img src={logo} alt="Moderna Themis Juris logo" className="nav-logo" />
-          <div className="brand-text">
-            <span className="brand-name">Moderna Themis Juris</span>
-            {/* <span className="brand-tagline">Jus Lex Quaestio</span> */}
-          </div>
-        </div>
+    <header className="nav-bar glass-panel" ref={headerRef} onBlur={handleBlur}>
+      <Link to="/" className="nav-brand" onClick={closeAll}>
+        <img src={logo} alt="" className="nav-logo" />
+        <span className="brand-text">
+          <span className="brand-name">Moderna Themis Juris</span>
+        </span>
       </Link>
-      <nav className={`nav-links ${menuOpen ? 'open' : ''}`} id="site-navigation">
-        {navLinks.map((link) => (
-          <button
-            key={link.id}
-            type="button"
-            className="nav-link"
-            onClick={() => scrollToSection(link.id)}
-          >
-            {link.label}
-          </button>
-        ))}
-        <a className="nav-mobile-cta" href="#research">
-          Research Areas
-        </a>
+      <nav
+        className={`nav-links ${menuOpen ? 'open' : ''}`}
+        id="site-navigation"
+        aria-label="Main"
+      >
+        {navigation.map((item) => {
+          if (!item.links) {
+            return (
+              <NavLink key={item.to} to={item.to} className="nav-link" onClick={closeAll}>
+                {item.label}
+              </NavLink>
+            );
+          }
+
+          const isOpen = openGroup === item.id;
+          return (
+            <div key={item.id} className="nav-group" onBlur={handleGroupBlur}>
+              <button
+                type="button"
+                className={`nav-link nav-group-toggle ${isGroupActive(item, pathname) ? 'active' : ''}`}
+                aria-expanded={isOpen}
+                aria-controls={`nav-${item.id}`}
+                onClick={() => setOpenGroup(isOpen ? null : item.id)}
+              >
+                {item.label}
+                <FiChevronDown className="nav-chevron" aria-hidden="true" />
+              </button>
+              <ul
+                id={`nav-${item.id}`}
+                className={`nav-panel ${item.wide ? 'nav-panel-wide' : ''}`}
+                hidden={!isOpen}
+              >
+                {item.links.map((link) => (
+                  <li key={link.to}>
+                    <NavLink to={link.to} end={link.end} className="nav-panel-link" onClick={closeAll}>
+                      {link.label}
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+        <Link className="nav-mobile-cta" to="/contact" onClick={closeAll}>
+          Contact
+        </Link>
       </nav>
       <div className="nav-actions">
-        <a className="nav-cta nav-cta-desktop" href="#research">
-          Research Areas
-        </a>
+        <Link className="nav-cta nav-cta-desktop" to="/contact" onClick={closeAll}>
+          Contact
+        </Link>
         <button
           type="button"
           className={`menu-toggle ${menuOpen ? 'active' : ''}`}
           aria-label="Toggle navigation menu"
           aria-controls="site-navigation"
           aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
+          onClick={() => (menuOpen ? closeAll() : setMenuOpen(true))}
         >
           {menuOpen ? <FiX className="menu-icon" /> : <FiMenu className="menu-icon" />}
         </button>
       </div>
-      <div
-        className={`nav-screen ${menuOpen ? 'visible' : ''}`}
-        onClick={() => setMenuOpen(false)}
-        role="presentation"
-      />
     </header>
   );
 };
