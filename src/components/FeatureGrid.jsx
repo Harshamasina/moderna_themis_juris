@@ -4,7 +4,7 @@ const FeatureGrid = ({ items, numbered = false, heading = 'h3' }) => {
 
   return (
     <List className={`feature-grid feature-grid-${items.length}`}>
-      {items.map(({ title, text }, index) => (
+      {items.map(({ title, meta, text }, index) => (
         <li key={title} className="glass-card card-top">
           {numbered && (
             <span className="chip" aria-hidden="true">
@@ -12,6 +12,7 @@ const FeatureGrid = ({ items, numbered = false, heading = 'h3' }) => {
             </span>
           )}
           <Heading className="card-title">{title}</Heading>
+          {meta && <span className="pill card-meta">{meta}</span>}
           <p>{text}</p>
         </li>
       ))}
