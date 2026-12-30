@@ -4,6 +4,7 @@ import FounderSection from '../components/FounderSection';
 import HeroSection from '../components/HeroSection';
 import Maxim from '../components/Maxim';
 import Quote from '../components/Quote';
+import SectionHeader from '../components/SectionHeader';
 import SectorsSection from '../components/SectorsSection';
 import SEO from '../components/SEO';
 import { home } from '../content/home';
@@ -15,19 +16,19 @@ const HomePage = () => (
       description="Full-service law firm in Hyderabad: company law, M&A, intellectual property, tax, civil litigation, property, succession, banking, healthcare and food law."
     />
     <HeroSection />
-    <Quote {...home.quote} />
+    <Quote {...home.quote} featured />
     <section className="section">
-      <div className="section-heading">
-        <h2>Why Moderna Themis Juris</h2>
+      <div className="container">
+        <SectionHeader title="Why Moderna Themis Juris" />
+        <FeatureGrid items={home.why} />
       </div>
-      <FeatureGrid items={home.why} />
     </section>
     <FounderSection />
-    <section className="section">
-      <div className="section-heading">
-        <h2>How we work</h2>
+    <section className="section section-panel">
+      <div className="container">
+        <SectionHeader title="How we work" />
+        <FeatureGrid items={home.process} numbered />
       </div>
-      <FeatureGrid items={home.process} numbered />
     </section>
     <SectorsSection />
     <Maxim {...home.maxim} />

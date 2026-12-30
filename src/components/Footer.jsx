@@ -1,36 +1,36 @@
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.png';
-import { CONTACT_EMAIL, footerLinks, legalLinks } from '../content/site';
+import { CONTACT_EMAIL, SITE_NAME, footerLinks, legalLinks } from '../content/site';
+import Crest from './Crest';
 
 const Footer = () => (
   <footer className="site-footer">
-    <div className="footer-shell glass-panel">
+    <div className="container">
       <div className="footer-grid">
-        <div className="footer-brand">
-          <img src={logo} alt="" className="footer-logo" />
-          <div className="footer-brand-copy">
-            <h2>Moderna Themis Juris</h2>
-            <p>
-              A full-service law firm advising companies, founders, institutions and families.
-            </p>
-          </div>
+        <div>
+          <Crest className="footer-crest" />
+          <h2>{SITE_NAME}</h2>
+          <p className="footer-tagline">
+            A full-service law firm advising companies, founders, institutions and families.
+          </p>
         </div>
         <nav className="footer-links" aria-label="Footer">
           <h3>Navigate</h3>
           <ul>
             {footerLinks.map((link) => (
               <li key={link.to}>
-                <Link to={link.to}>{link.label}</Link>
+                <Link className="footer-link" to={link.to}>
+                  {link.label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
         <div className="footer-contact">
           <h3>Connect</h3>
-          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-contact-link">
+          <a href={`mailto:${CONTACT_EMAIL}`} className="footer-link">
             {CONTACT_EMAIL}
           </a>
-          <span>Hyderabad, Telangana, India</span>
+          <p>Hyderabad, Telangana, India</p>
         </div>
       </div>
       <div className="footer-meta">
@@ -38,11 +38,16 @@ const Footer = () => (
         <ul className="footer-legal">
           {legalLinks.map((link) => (
             <li key={link.to}>
-              <Link to={link.to}>{link.label}</Link>
+              <Link className="footer-link" to={link.to}>
+                {link.label}
+              </Link>
             </li>
           ))}
         </ul>
       </div>
+      <p className="footer-wordmark" aria-hidden="true">
+        {SITE_NAME}
+      </p>
     </div>
   </footer>
 );

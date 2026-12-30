@@ -25,7 +25,7 @@ const ScrollToTop = () => {
       aria-label="Scroll back to top"
       onClick={handleClick}
     >
-      <FiArrowUp className="scroll-top-icon" />
+      <FiArrowUp aria-hidden="true" />
     </button>
   );
 };

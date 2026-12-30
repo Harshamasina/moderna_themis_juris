@@ -16,24 +16,27 @@ const PracticeAreasPage = () => (
       description="Twelve practices, one method: full-spectrum counsel for enterprises, founders, institutions and families."
     />
     <section className="section">
-      <PageHeader eyebrow="Practice Areas" title={practiceIndex.title}>
-        {practiceIndex.body}
-      </PageHeader>
-      <ul className="practice-grid">
-        {practices.map(({ slug, title, summary }) => (
-          <li key={slug} className="glass-card card-top practice-card">
-            <h2 className="card-title">
-              <Link to={practicePath(slug)}>{title}</Link>
-            </h2>
-            <p>{summary}</p>
-            <FiArrowRight className="practice-arrow" aria-hidden="true" />
-          </li>
-        ))}
-      </ul>
-      <div className="notice-actions practice-more">
-        <Link className="primary-cta" to="/allied-capabilities">
-          Allied Capabilities
-        </Link>
+      <div className="container">
+        <PageHeader eyebrow="Practice Areas" title={practiceIndex.title}>
+          <p>{practiceIndex.body}</p>
+        </PageHeader>
+        <ul className="practice-grid">
+          {practices.map(({ slug, title, summary }) => (
+            <li key={slug} className="card practice-card">
+              <h2 className="card-title">
+                <Link to={practicePath(slug)}>{title}</Link>
+              </h2>
+              <p>{summary}</p>
+              <FiArrowRight className="practice-arrow" aria-hidden="true" />
+            </li>
+          ))}
+        </ul>
+        <div className="cta-row">
+          <Link className="ghost-cta" to="/allied-capabilities">
+            Allied Capabilities
+            <FiArrowRight aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </section>
     <Quote {...practiceIndex.quote} />

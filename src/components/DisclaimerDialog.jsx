@@ -31,7 +31,7 @@ const DisclaimerDialog = ({ onAgree, onDecline }) => {
       {disclaimer.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
-      <div className="disclaimer-actions">
+      <div className="cta-row">
         <button type="button" className="primary-cta" onClick={onAgree}>
           I agree
         </button>

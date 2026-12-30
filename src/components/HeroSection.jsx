@@ -1,29 +1,37 @@
+import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import themis from '../assets/themis_blue.png';
 import { home } from '../content/home';
 import { CONTACT_PATH, PRACTICES_PATH, practicePath } from '../content/site';
+import Crest from './Crest';
 
 const HeroSection = () => (
   <section className="hero">
-    <div className="hero-pane glass-panel">
+    <div className="container">
       <div className="hero-grid">
         <div className="hero-copy">
-          <h1>Moderna Themis Juris</h1>
-          <span className="hero-accent" lang="la">
+          <h1>
+            Moderna <em>Themis Juris</em>
+          </h1>
+          <p className="lede" lang="la">
             Jus Lex Quaestio
-          </span>
+          </p>
           <p>{home.intro}</p>
-          <div className="hero-actions">
+          <div className="cta-row">
             <Link className="primary-cta" to={PRACTICES_PATH}>
               Explore Practice Areas
+              <FiArrowRight aria-hidden="true" />
             </Link>
             <Link className="ghost-cta" to={CONTACT_PATH}>
               Share Your Matter
             </Link>
           </div>
         </div>
-        <div className="hero-visual glass-panel">
-          <img src={logo} alt="Moderna Themis Juris crest" className="hero-logo" />
+        <div className="hero-visual">
+          <div>
+            <Crest full label="Moderna Themis Juris crest" />
+            <img src={themis} alt="" width="600" height="338" />
+          </div>
         </div>
       </div>
       <ul className="hero-highlights">

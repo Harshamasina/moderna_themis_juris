@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import FeatureGrid from '../components/FeatureGrid';
+import Ledger from '../components/Ledger';
+import LedgerSection from '../components/LedgerSection';
 import PageHeader from '../components/PageHeader';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
@@ -17,58 +18,49 @@ const CareersPage = () => {
         description="Join a practice that blends rigorous legal research with decisive execution. Current openings at Moderna Themis Juris, Hyderabad."
       />
       <section className="section">
-        <PageHeader eyebrow="Careers" title={careers.title}>
-          {careers.intro} To apply, email your CV to{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`} className="primary-link">
-            {CONTACT_EMAIL}
-          </a>{' '}
-          with the role in the subject line.
-        </PageHeader>
-        <article className="glass-card career-card">
-          <h2 className="career-title">{featured.title}</h2>
-          <ul className="pill-row">
-            {featured.facts.map((fact) => (
-              <li key={fact} className="pill">
-                {fact}
-              </li>
-            ))}
-          </ul>
-          <p className="career-summary">{featured.summary}</p>
-          <button
-            type="button"
-            className="primary-cta"
-            aria-expanded={detailsOpen}
-            aria-controls="career-details"
-            onClick={() => setDetailsOpen((open) => !open)}
-          >
-            {detailsOpen ? 'Hide details' : 'View more'}
-          </button>
-          <div className="career-details" id="career-details" hidden={!detailsOpen}>
-            <div className="career-subcard">
-              <h3>Roles &amp; Responsibilities</h3>
-              <ul className="card-list">
-                {featured.responsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+        <div className="container">
+          <PageHeader eyebrow="Careers" title={careers.title}>
+            <p>
+              {careers.intro} To apply, email your CV to{' '}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="primary-link">
+                {CONTACT_EMAIL}
+              </a>{' '}
+              with the role in the subject line.
+            </p>
+          </PageHeader>
+          <article className="card career-card">
+            <h2>{featured.title}</h2>
+            <ul className="pill-row">
+              {featured.facts.map((fact) => (
+                <li key={fact} className="pill">
+                  {fact}
+                </li>
+              ))}
+            </ul>
+            <p className="career-summary">{featured.summary}</p>
+            <button
+              type="button"
+              className="primary-cta"
+              aria-expanded={detailsOpen}
+              aria-controls="career-details"
+              onClick={() => setDetailsOpen((open) => !open)}
+            >
+              {detailsOpen ? 'Hide details' : 'View more'}
+            </button>
+            <div className="career-details" id="career-details" hidden={!detailsOpen}>
+              <div>
+                <h3>Roles &amp; Responsibilities</h3>
+                <Ledger items={featured.responsibilities} compact />
+              </div>
+              <div>
+                <h3>Prerequisites</h3>
+                <Ledger items={featured.prerequisites} compact />
+              </div>
             </div>
-            <div className="career-subcard">
-              <h3>Prerequisites</h3>
-              <ul className="card-list">
-                {featured.prerequisites.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </article>
-      </section>
-      <section className="section">
-        <div className="section-heading">
-          <h2>Further openings</h2>
+          </article>
         </div>
-        <FeatureGrid items={careers.openings} />
       </section>
+      <LedgerSection title="Further openings" items={careers.openings} heading="h3" panel />
       <Quote {...careers.quote} />
     </>
   );

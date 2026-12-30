@@ -4,6 +4,7 @@ import DisclaimerDialog from './DisclaimerDialog';
 import Footer from './Footer';
 import Navbar from './Navbar';
 import ScrollToTop from './ScrollToTop';
+import useReveal from './useReveal';
 
 const CONSENT_KEY = 'mtj-disclaimer-accepted';
 const DISCLAIMER_PATH = '/disclaimer';
@@ -32,6 +33,7 @@ const Layout = () => {
   const navigationType = useNavigationType();
   const [accepted, setAccepted] = useState(readConsent);
   const mainRef = useRef(null);
+  useReveal();
   const pathname = location.pathname.replace(/(.)\/+$/, '$1');
   const previousPath = useRef(pathname);
   const handledKey = useRef(null);
@@ -79,14 +81,13 @@ const Layout = () => {
   const decline = () => navigate(DISCLAIMER_PATH, { state: { from: pathname + location.hash } });
 
   return (
-    <div className="app-background">
+    <div className="app-shell">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <div className="gradient-overlay" />
       {!declined && <Navbar key={pathname} />}
       <div className="page">
-        <main ref={mainRef} id="main" tabIndex={-1} className="page-main">
+        <main ref={mainRef} id="main" tabIndex={-1}>
           <Outlet context={{ declined, onAgree: agree }} />
         </main>
         {!declined && <Footer />}

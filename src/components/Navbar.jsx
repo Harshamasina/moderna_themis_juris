@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import logo from '../assets/logo_fav.png';
-import { CONTACT_PATH, navigation } from '../content/site';
+import { CONTACT_PATH, SITE_NAME, navigation } from '../content/site';
+import Crest from './Crest';
 
 const isGroupActive = (group, pathname) =>
   group.links.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
@@ -56,12 +56,10 @@ const Navbar = () => {
   };
 
   return (
-    <header className="nav-bar glass-panel" ref={headerRef} onBlur={handleBlur}>
+    <header className="nav-bar" ref={headerRef} onBlur={handleBlur}>
       <Link to="/" className="nav-brand" onClick={closeAll}>
-        <img src={logo} alt="" className="nav-logo" />
-        <span className="brand-text">
-          <span className="brand-name">Moderna Themis Juris</span>
-        </span>
+        <Crest className="nav-crest" />
+        <span className="brand-name">{SITE_NAME}</span>
       </Link>
       <nav
         className={`nav-links ${menuOpen ? 'open' : ''}`}
@@ -108,23 +106,23 @@ const Navbar = () => {
             </div>
           );
         })}
-        <Link className="nav-mobile-cta" to={CONTACT_PATH} onClick={closeAll}>
+        <Link className="nav-mobile-cta primary-cta" to={CONTACT_PATH} onClick={closeAll}>
           Contact
         </Link>
       </nav>
       <div className="nav-actions">
-        <Link className="nav-cta nav-cta-desktop" to={CONTACT_PATH} onClick={closeAll}>
+        <Link className="nav-cta-desktop primary-cta" to={CONTACT_PATH} onClick={closeAll}>
           Contact
         </Link>
         <button
           type="button"
-          className={`menu-toggle ${menuOpen ? 'active' : ''}`}
-          aria-label="Toggle navigation menu"
+          className="menu-toggle primary-cta"
           aria-controls="site-navigation"
           aria-expanded={menuOpen}
           onClick={() => (menuOpen ? closeAll() : setMenuOpen(true))}
         >
-          {menuOpen ? <FiX className="menu-icon" /> : <FiMenu className="menu-icon" />}
+          {menuOpen ? <FiX aria-hidden="true" /> : <FiMenu aria-hidden="true" />}
+          {menuOpen ? 'Close' : 'Menu'}
         </button>
       </div>
     </header>

@@ -1,5 +1,6 @@
 import ContactPrompt from '../components/ContactPrompt';
 import FounderProfile from '../components/FounderProfile';
+import LedgerSection from '../components/LedgerSection';
 import PageHeader from '../components/PageHeader';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
@@ -12,52 +13,42 @@ const FounderPage = () => (
       description="Mahesh Kandula, founder of Moderna Themis Juris: scientist, inventor and advocate."
     />
     <section className="section">
-      <PageHeader eyebrow="Founder & Leadership" title={founder.title} />
-      <a
-        className="glass-panel founder-shell founder-link"
-        href="https://maheshkandula.com/"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <FounderProfile />
-      </a>
-    </section>
-    <Quote {...founder.quote} />
-    <section className="section split">
-      <div className="glass-card list-card">
-        <h2>Qualifications</h2>
-        <ul className="card-list">
-          {founder.qualifications.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="glass-card list-card">
-        <h2>Record and recognition</h2>
-        <ul className="card-list">
-          {founder.record.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </div>
-    </section>
-    <section className="section glass-panel founder-shell vault-launch-card">
-      <div className="vault-launch-chip">Design Your Invention</div>
-      <h2>DesignYourInvention: Secure IP Management for Pharma and Biotech</h2>
-      <p>
-        Manage patent families, key deadlines, and compliance-ready records in one trusted workspace. The
-        platform is currently in active development, and registered users will be notified at launch.
-      </p>
-      {/* <div className="vault-launch-actions">
+      <div className="container">
+        <PageHeader eyebrow="Founder & Leadership" title={founder.title} />
         <a
-          className="primary-cta vault-launch-cta"
-          href="https://vault.modernathemisjuris.com/"
+          className="founder-link"
+          href="https://maheshkandula.com/"
           target="_blank"
           rel="noreferrer"
         >
-          Visit IPM Studio
+          <FounderProfile />
         </a>
-      </div> */}
+      </div>
+    </section>
+    <Quote {...founder.quote} />
+    <LedgerSection title="Qualifications" items={founder.qualifications} panel />
+    <LedgerSection title="Record and recognition" items={founder.record} />
+    <section className="section">
+      <div className="container">
+        <div className="card vault-launch-card">
+          <p className="eyebrow">Design Your Invention</p>
+          <h2>DesignYourInvention: Secure IP Management for Pharma and Biotech</h2>
+          <p>
+            Manage patent families, key deadlines, and compliance-ready records in one trusted workspace. The
+            platform is currently in active development, and registered users will be notified at launch.
+          </p>
+          {/* <div className="vault-launch-actions">
+            <a
+              className="primary-cta vault-launch-cta"
+              href="https://vault.modernathemisjuris.com/"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Visit IPM Studio
+            </a>
+          </div> */}
+        </div>
+      </div>
     </section>
     <ContactPrompt />
   </>

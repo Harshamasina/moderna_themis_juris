@@ -1,17 +1,17 @@
+import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import { founder } from '../content/founder';
 import FounderProfile from './FounderProfile';
+import SectionHeader from './SectionHeader';
 
 const FounderSection = () => (
   <section id="founder" tabIndex={-1} className="section">
-    <div className="section-heading">
-      <div className="eyebrow">Founder &amp; Leadership</div>
-      <h2>{founder.title}</h2>
-    </div>
-    <div className="glass-panel founder-shell">
+    <div className="container">
+      <SectionHeader eyebrow="Founder &amp; Leadership" title={founder.title} />
       <FounderProfile>
-        <Link className="primary-cta founder-cta" to="/founder">
+        <Link className="ghost-cta" to="/founder">
           View full profile
+          <FiArrowRight aria-hidden="true" />
         </Link>
       </FounderProfile>
     </div>

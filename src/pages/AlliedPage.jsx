@@ -13,10 +13,15 @@ const AlliedPage = () => (
       description="Arbitration and mediation, data protection, cyber matters, employment, family law and economic offences at Moderna Themis Juris."
     />
     <section className="section">
-      <PageHeader eyebrow="Practice Areas" eyebrowTo={PRACTICES_PATH} title="Allied Capabilities">
-        {allied.intro}
-      </PageHeader>
-      <FeatureGrid items={allied.items} heading="h2" />
+      <div className="container">
+        <PageHeader
+          eyebrow="Practice Areas"
+          eyebrowTo={PRACTICES_PATH}
+          title="Allied Capabilities"
+          lede={allied.intro}
+        />
+        <FeatureGrid items={allied.items} heading="h2" />
+      </div>
     </section>
     <Quote {...allied.quote} />
     <ContactPrompt />
