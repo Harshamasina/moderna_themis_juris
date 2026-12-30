@@ -45,6 +45,24 @@ const FounderSection = () => {
           </div>
         </div>
       </a>
+      <article className="glass-panel founder-shell vault-launch-card">
+        <div className="vault-launch-chip">Design Your Invention</div>
+        <h3>DesignYourInvention: Secure IP Management for Pharma and Biotech</h3>
+        <p>
+          Manage patent families, key deadlines, and compliance-ready records in one trusted workspace. The
+          platform is currently in active development, and registered users will be notified at launch.
+        </p>
+        {/* <div className="vault-launch-actions">
+          <a
+            className="primary-cta vault-launch-cta"
+            href="https://vault.modernathemisjuris.com/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit IPM Studio
+          </a>
+        </div> */}
+      </article>
     </section>
   );
 };

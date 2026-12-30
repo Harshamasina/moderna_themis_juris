@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 const navLinks = [
   { id: 'about', label: 'About' },
   {id: 'founder', label: 'Founder'},
+  // {id: 'research', label: 'Research Areas'},
   { id: 'compliance', label: 'Compliance' },
   { id: 'careers', label: 'Careers' },
   { id: 'contact', label: 'Contact' },

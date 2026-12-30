@@ -4,7 +4,7 @@
   --brand: #38bdf2;
   --brand-strong: #1f8ec2;
   --ink: #0f1f2f;
-  --muted: #6f8396;
+  --muted: #0f1f2f;
   --surface: rgba(255, 255, 255, 0.08);
   --border: rgba(255, 255, 255, 0.18);
   --shadow: 0 20px 50px rgba(8, 44, 71, 0.18);
@@ -560,6 +560,86 @@ a {
   border: 1px solid var(--border);
 }
 
+.vault-launch-card {
+  margin-top: 18px;
+  padding: 28px;
+  background: linear-gradient(145deg, rgba(239, 247, 254, 0.9), rgba(229, 241, 251, 0.78));
+  border-color: rgba(31, 142, 194, 0.2);
+  box-shadow: 0 20px 44px rgba(15, 31, 47, 0.15);
+}
+
+.vault-launch-card::before,
+.vault-launch-card::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  filter: none;
+  opacity: 1;
+  z-index: 0;
+  transform: none;
+  transition: none;
+}
+
+.vault-launch-card::before {
+  content: none;
+}
+
+.vault-launch-card::after {
+  width: clamp(220px, 30vw, 320px);
+  height: clamp(220px, 30vw, 320px);
+  right: -110px;
+  top: -120px;
+  background: radial-gradient(circle at 35% 35%, rgba(180, 217, 241, 0.35), transparent 62%);
+}
+
+.vault-launch-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.vault-launch-chip {
+  display: inline-flex;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: rgba(56, 189, 242, 0.18);
+  color: var(--brand-strong);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.vault-launch-card h3 {
+  margin: 14px 0 10px;
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  color: var(--ink);
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.2;
+  max-width: 760px;
+}
+
+.vault-launch-card p {
+  margin: 0;
+  color: rgba(15, 31, 47, 0.88);
+  max-width: 860px;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.vault-launch-actions {
+  margin-top: 20px;
+}
+
+.vault-launch-cta {
+  border-radius: 12px;
+}
+
+.vault-launch-card:hover::before,
+.vault-launch-card:hover::after {
+  opacity: 1;
+}
+
 .card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1101,6 +1181,10 @@ a {
     margin: 0 auto;
   }
 
+  .vault-launch-card {
+    padding: 24px;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1154,6 +1238,14 @@ a {
   .glass-panel,
   .glass-card {
     border-radius: 16px;
+  }
+
+  .vault-launch-card h3 {
+    font-size: 24px;
+  }
+
+  .vault-launch-card p {
+    font-size: 16px;
   }
 
   .hero-actions,
