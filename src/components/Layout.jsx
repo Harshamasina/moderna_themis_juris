@@ -57,6 +57,9 @@ const Layout = () => {
 
   return (
     <div className="app-background">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <div className="gradient-overlay" />
       {!declined && <Navbar key={pathname} />}
       <div className="page">
