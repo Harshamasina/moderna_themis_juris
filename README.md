@@ -23,11 +23,22 @@ The app runs at `http://localhost:5173/` by default. Edit components under `src/
 npm run build
 ```
 
-This outputs a fully optimized bundle in `/dist`, ready to deploy on any static host.
+This builds the browser bundle, then writes finished HTML for every page into `dist/` (`scripts/prerender.js`), so search engines and link previews get each page's text and metadata without running JavaScript. It also generates `sitemap.xml` and `404.html`.
 
-## Hosting
+## Deploying
 
-Routes are resolved in the browser, so the host must serve `index.html` for every path. On S3 + CloudFront, add custom error responses for **403** and **404** (Error pages tab): response page path `/index.html`, HTTP response code `200`, error caching minimum TTL `0`. After each upload, invalidate `/*`.
+```bash
+npm run build
+npm run deploy
+```
+
+`scripts/deploy.js` needs the AWS CLI to be signed in. It uploads to the S3 bucket named after the domain and clears the CloudFront cache.
+
+- Pages are stored under their exact address (`founder`, not `founder.html`), and moved pages as S3 redirects. This relies on the bucket's **website endpoint** being the CloudFront origin.
+- CloudFront returns `/404.html` with status **404** for both 403 and 404 errors.
+- The bucket also holds files used by other sites, so never sync with `--delete`.
+
+A new page needs a route in `src/App.jsx` and an entry in `pages` in `src/entry-server.jsx`.
 
 ## Structure
 

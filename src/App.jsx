@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import { practices } from './content/practices';
@@ -21,31 +21,29 @@ import PracticePage from './pages/PracticePage';
 import PrivacyTermsPage from './pages/PrivacyTermsPage';
 
 const App = () => (
-  <BrowserRouter>
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/founder" element={<FounderPage />} />
-        <Route path="/our-approach" element={<Navigate to={APPROACH_PATH} replace />} />
-        <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
-        {practices.map((practice) => (
-          <Route
-            key={practice.slug}
-            path={practicePath(practice.slug)}
-            element={<PracticePage practice={practice} />}
-          />
-        ))}
-        <Route path="/allied-capabilities" element={<AlliedPage />} />
-        <Route path="/sectors" element={<Navigate to={SECTORS_PATH} replace />} />
-        <Route path="/careers" element={<CareersPage />} />
-        <Route path="/contact" element={<Navigate to={CONTACT_PATH} replace />} />
-        <Route path="/disclaimer" element={<DisclaimerPage />} />
-        <Route path="/privacy-terms" element={<PrivacyTermsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
-  </BrowserRouter>
+  <Routes>
+    <Route element={<Layout />}>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/founder" element={<FounderPage />} />
+      <Route path="/our-approach" element={<Navigate to={APPROACH_PATH} replace />} />
+      <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
+      {practices.map((practice) => (
+        <Route
+          key={practice.slug}
+          path={practicePath(practice.slug)}
+          element={<PracticePage practice={practice} />}
+        />
+      ))}
+      <Route path="/allied-capabilities" element={<AlliedPage />} />
+      <Route path="/sectors" element={<Navigate to={SECTORS_PATH} replace />} />
+      <Route path="/careers" element={<CareersPage />} />
+      <Route path="/contact" element={<Navigate to={CONTACT_PATH} replace />} />
+      <Route path="/disclaimer" element={<DisclaimerPage />} />
+      <Route path="/privacy-terms" element={<PrivacyTermsPage />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Route>
+  </Routes>
 );
 
 export default App;

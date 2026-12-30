@@ -1,6 +1,13 @@
+import { useSyncExternalStore } from 'react';
 import { Link } from 'react-router-dom';
 import { CONTACT_EMAIL, SITE_NAME, footerLinks, legalLinks } from '../content/site';
 import Crest from './Crest';
+
+const noUpdates = () => () => {};
+const currentYear = () => new Date().getFullYear();
+
+// Starts from the year the page was built, then follows the visitor's clock.
+const Year = () => useSyncExternalStore(noUpdates, currentYear, () => __BUILD_YEAR__);
 
 const Footer = () => (
   <footer className="site-footer">
@@ -34,7 +41,7 @@ const Footer = () => (
         </div>
       </div>
       <div className="footer-meta">
-        <span>© {new Date().getFullYear()} Moderna Themis Juris OPC.</span>
+        <span>© <Year /> Moderna Themis Juris OPC.</span>
         <ul className="footer-legal">
           {legalLinks.map((link) => (
             <li key={link.to}>

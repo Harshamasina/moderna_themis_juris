@@ -5,12 +5,14 @@ import Quote from '../components/Quote';
 import SectionHeader from '../components/SectionHeader';
 import SEO from '../components/SEO';
 import { about } from '../content/about';
+import { pageData } from '../content/structuredData';
 
 const AboutPage = () => (
   <>
     <SEO
       title="About the Firm"
       description="Moderna Themis Juris began as a legal research practice for India’s most regulated industries and is now a full-service law firm."
+      structuredData={pageData('About the Firm', '/about')}
     />
     <section className="section">
       <div className="container">

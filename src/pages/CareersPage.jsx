@@ -6,6 +6,7 @@ import Quote from '../components/Quote';
 import SEO from '../components/SEO';
 import { careers } from '../content/careers';
 import { CONTACT_EMAIL } from '../content/site';
+import { pageData } from '../content/structuredData';
 
 const CareersPage = () => {
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -14,8 +15,9 @@ const CareersPage = () => {
   return (
     <>
       <SEO
-        title="Careers"
+        title="Legal Careers in Hyderabad"
         description="Join a practice that blends rigorous legal research with decisive execution. Current openings at Moderna Themis Juris, Hyderabad."
+        structuredData={pageData('Careers', '/careers')}
       />
       <section className="section">
         <div className="container">

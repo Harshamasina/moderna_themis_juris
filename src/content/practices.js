@@ -16,6 +16,11 @@ export const practices = [
       'Compounding, Section 206 inquiries, strike-off and voluntary liquidation.',
     ],
     secondQuote: { text: 'All citizens shall have the right to practise any profession, or to carry on any occupation, trade or business.', source: 'Article 19(1)(g), Constitution of India' },
+    seo: {
+      title: 'Company Law & NCLT in Hyderabad',
+      description: 'Company law counsel in Hyderabad: incorporation, ROC filings, share capital, directors’ duties, and oppression and mismanagement petitions before the NCLT.',
+    },
+    related: ['mergers-acquisitions', 'contracts', 'banking-finance'],
     closing: 'A company is only as sound as its minute book.',
   },
   {
@@ -34,6 +39,11 @@ export const practices = [
       'FEMA, FDI and competition clearance; closing and integration.',
     ],
     maxim: { latin: 'Festina lente', meaning: 'Make haste slowly: the whole discipline of a deal, in two words.' },
+    seo: {
+      title: 'Mergers & Acquisitions Law in Hyderabad',
+      description: 'M&A counsel in Hyderabad: deal structuring, due diligence, share purchase and shareholders’ agreements, NCLT schemes, and FEMA and competition clearance.',
+    },
+    related: ['company-law', 'contracts', 'taxation'],
     closing: 'Diligence is the cheapest part of any deal.',
   },
   {
@@ -53,6 +63,11 @@ export const practices = [
       'Assignments, licences, technology transfer, IP diligence and valuation.',
       'Infringement and passing off suits, injunctions and customs recordal.',
     ],
+    seo: {
+      title: 'Intellectual Property Law in Hyderabad',
+      description: 'Patent, trademark, copyright and design counsel in Hyderabad: drafting, prosecution, PCT filings, oppositions, licensing and infringement suits.',
+    },
+    related: ['healthcare-life-sciences', 'contracts', 'mergers-acquisitions'],
     closing: 'A patent is not a trophy. It is a deadline that repeats for twenty years.',
   },
   {
@@ -71,6 +86,11 @@ export const practices = [
       'Stamp duty, execution protocol, and breach and termination notices.',
     ],
     maxim: { latin: 'Pacta sunt servanda', meaning: 'Agreements must be kept, which is why they must first be written to be keepable.' },
+    seo: {
+      title: 'Commercial Contracts in Hyderabad',
+      description: 'Contract drafting and negotiation in Hyderabad: services, supply, SaaS, licensing, employment and life sciences agreements, written as risk allocation.',
+    },
+    related: ['company-law', 'intellectual-property', 'civil-disputes'],
     closing: 'Every clause decides who pays for something that has not gone wrong yet.',
   },
   {
@@ -89,6 +109,11 @@ export const practices = [
       'Appeals, revisions, writ petitions, execution and consumer matters.',
     ],
     secondQuote: { text: 'The State shall secure that the operation of the legal system promotes justice, on a basis of equal opportunity.', source: 'Article 39A, Constitution of India' },
+    seo: {
+      title: 'Civil Litigation in Hyderabad',
+      description: 'Civil litigation and arbitration in Hyderabad: recovery suits, injunctions, commercial disputes, arbitral awards, appeals, writs and consumer matters.',
+    },
+    related: ['contracts', 'property-real-estate', 'banking-finance'],
     closing: 'Litigation is a last resort that must be prepared for from the first letter.',
   },
   {
@@ -108,6 +133,11 @@ export const practices = [
       'Specific performance, partition, eviction, easements and acquisition claims.',
     ],
     maxim: { latin: 'Nemo dat quod non habet', meaning: 'No one gives what he does not have: the first rule of every property transaction.' },
+    seo: {
+      title: 'Property & Real Estate Law in Hyderabad',
+      description: 'Property counsel in Hyderabad: title due diligence, sale and development agreements, leases, RERA registration and complaints, and property disputes.',
+    },
+    related: ['succession-estate-planning', 'civil-disputes', 'taxation'],
     closing: 'A clean deed over a defective title is an expensive piece of paper.',
   },
   {
@@ -126,6 +156,11 @@ export const practices = [
       'Nomination alignment across bank, demat, insurance and PF records.',
       'Non-resident estates; caveats, will challenges and defence of valid wills.',
     ],
+    seo: {
+      title: 'Wills, Probate & Succession in Hyderabad',
+      description: 'Wills, probate, succession certificates, family trusts and partition in Hyderabad, for resident and non-resident families planning or settling an estate.',
+    },
+    related: ['property-real-estate', 'taxation', 'civil-disputes'],
     closing: 'A will is not about death. It is about the clarity you leave behind.',
   },
   {
@@ -144,6 +179,11 @@ export const practices = [
       'IBC: Sections 7, 9 and 10 applications, CIRP, claims and liquidation.',
       'One-time settlements, wilful defaulter representations and RBI compliance.',
     ],
+    seo: {
+      title: 'Banking & Finance Law in Hyderabad',
+      description: 'Banking counsel in Hyderabad: Section 138 cheque dishonour, loan and security documents, SARFAESI and DRT applications, and insolvency under the IBC.',
+    },
+    related: ['company-law', 'civil-disputes', 'contracts'],
     closing: 'A dishonoured cheque is a documented admission with a deadline attached.',
   },
   {
@@ -163,6 +203,11 @@ export const practices = [
       'Customs, stamp duty adjudication, and 12A and 80G registrations.',
     ],
     secondQuote: { text: 'Anyone may so arrange his affairs that his taxes shall be as low as possible.', source: 'Judge Learned Hand, Helvering v Gregory (1934)' },
+    seo: {
+      title: 'Income Tax & GST Law in Hyderabad',
+      description: 'Tax counsel in Hyderabad: transaction structuring, assessments and reassessments, ITAT and High Court appeals, transfer pricing, GST and customs.',
+    },
+    related: ['company-law', 'mergers-acquisitions', 'succession-estate-planning'],
     closing: 'Planning is lawful. Evasion is not. The difference is always written down.',
   },
   {
@@ -182,6 +227,11 @@ export const practices = [
       'Hospital registration, negligence defence, telemedicine and health data.',
     ],
     maxim: { latin: 'Salus aegroti suprema lex', meaning: 'The welfare of the patient is the supreme law.' },
+    seo: {
+      title: 'Healthcare & Pharma Law in Hyderabad',
+      description: 'Healthcare and pharma counsel in Hyderabad: CDSCO approvals, clinical trials, medical devices, GMP compliance, price control and hospital regulation.',
+    },
+    related: ['food-consumer-protection', 'intellectual-property', 'legal-epidemiology'],
     closing: 'In regulated industries, compliance is the licence to operate.',
   },
   {
@@ -201,6 +251,11 @@ export const practices = [
       'Consumer complaints and product liability before the Commissions.',
     ],
     maxim: { latin: 'Caveat venditor', meaning: 'Let the seller beware: the modern answer to caveat emptor.' },
+    seo: {
+      title: 'Food Safety & FSSAI Law in Hyderabad',
+      description: 'Food law counsel in Hyderabad: FSSAI licensing, labelling and health claims, import clearance, misbranding defence, recalls and consumer complaints.',
+    },
+    related: ['healthcare-life-sciences', 'contracts', 'legal-epidemiology'],
     closing: 'A claim you cannot substantiate is an advertisement for the prosecution.',
   },
   {
@@ -217,6 +272,14 @@ export const practices = [
       'Representations to ministries, regulators and expert committees, supported by data.',
       'White papers and peer-reviewable analysis for institutions and industry bodies.',
     ],
+    seo: {
+      title: 'Public Health Law & Policy in Hyderabad',
+      description: 'Legal epidemiology in Hyderabad: policy impact assessment, public health programme design, legislative drafting and representations to regulators.',
+    },
+    related: ['healthcare-life-sciences', 'food-consumer-protection', 'civil-disputes'],
     closing: 'A statute is a public health intervention. It should be evaluated like one.',
   },
 ];
+
+export const relatedPractices = ({ related }) =>
+  related.map((slug) => practices.find((practice) => practice.slug === slug));

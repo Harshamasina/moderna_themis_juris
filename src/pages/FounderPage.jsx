@@ -6,12 +6,14 @@ import PageHeader from '../components/PageHeader';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
 import { founder } from '../content/founder';
+import { founderData } from '../content/structuredData';
 
 const FounderPage = () => (
   <>
     <SEO
-      title="Founder & Leadership"
-      description="Mahesh Kandula, founder of Moderna Themis Juris: scientist, inventor and advocate."
+      title="Mahesh Kandula, Founder"
+      description="Mahesh Kandula, founder of Moderna Themis Juris: scientist, advocate and sole inventor of more than one hundred novel drug molecules."
+      structuredData={founderData}
     />
     <section className="section">
       <div className="container">

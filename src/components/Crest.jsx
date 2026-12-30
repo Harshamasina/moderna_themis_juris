@@ -1,5 +1,5 @@
-import crest from '../assets/logo_fav.png';
-import lockup from '../assets/logo.png';
+import crest from '../assets/crest.webp';
+import lockup from '../assets/lockup.webp';
 
 // The logo is drawn as a mask so it takes the theme's blues, or white on dark bands.
 const Crest = ({ full = false, className = '', label }) => (

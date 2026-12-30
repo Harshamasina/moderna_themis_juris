@@ -1,0 +1,49 @@
+/*
+ * Newsreader (SIL Open Font License), cut from @fontsource-variable/newsreader to
+ * Latin, weights 300-400 and optical sizes 16-72: the only ones the site uses.
+ */
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 400;
+  src: url('./assets/fonts/newsreader-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Newsreader Variable';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 300 400;
+  src: url('./assets/fonts/newsreader-italic.woff2') format('woff2');
+}
+
+/* System fonts scaled to the width of ours, so text keeps its place when the fonts arrive. */
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: normal;
+  src: local('Georgia');
+  size-adjust: 95%;
+  ascent-override: 77.4%;
+  descent-override: 27.9%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Newsreader Fallback';
+  font-style: italic;
+  src: local('Georgia Italic');
+  size-adjust: 85.2%;
+  ascent-override: 86.3%;
+  descent-override: 31.1%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Fallback';
+  src: local('Arial');
+  size-adjust: 101.6%;
+  ascent-override: 100.9%;
+  descent-override: 27.1%;
+  line-gap-override: 0.0%;
+}

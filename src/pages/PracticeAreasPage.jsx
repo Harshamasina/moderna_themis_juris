@@ -3,34 +3,27 @@ import { Link } from 'react-router-dom';
 import ContactPrompt from '../components/ContactPrompt';
 import Maxim from '../components/Maxim';
 import PageHeader from '../components/PageHeader';
+import PracticeGrid from '../components/PracticeGrid';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
 import { practiceIndex } from '../content/practiceIndex';
 import { practices } from '../content/practices';
-import { practicePath } from '../content/site';
+import { PRACTICES_PATH } from '../content/site';
+import { pageData } from '../content/structuredData';
 
 const PracticeAreasPage = () => (
   <>
     <SEO
-      title="Practice Areas"
-      description="Twelve practices, one method: full-spectrum counsel for enterprises, founders, institutions and families."
+      title="Legal Practice Areas in Hyderabad"
+      description="Twelve practices, one method: company law, M&A, intellectual property, contracts, litigation, property, succession, banking, tax, healthcare and food law."
+      structuredData={pageData('Practice Areas', PRACTICES_PATH)}
     />
     <section className="section">
       <div className="container">
         <PageHeader title={practiceIndex.title}>
           <p>{practiceIndex.body}</p>
         </PageHeader>
-        <ul className="practice-grid">
-          {practices.map(({ slug, title, summary }) => (
-            <li key={slug} className="card practice-card">
-              <h2 className="card-title">
-                <Link to={practicePath(slug)}>{title}</Link>
-              </h2>
-              <p>{summary}</p>
-              <FiArrowRight className="practice-arrow" aria-hidden="true" />
-            </li>
-          ))}
-        </ul>
+        <PracticeGrid items={practices} />
         <div className="cta-row">
           <Link className="ghost-cta" to="/allied-capabilities">
             Allied Capabilities

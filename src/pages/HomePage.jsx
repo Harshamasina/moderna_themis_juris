@@ -10,12 +10,14 @@ import SectorsSection from '../components/SectorsSection';
 import SEO from '../components/SEO';
 import { approach } from '../content/approach';
 import { home } from '../content/home';
+import { homeData } from '../content/structuredData';
 
 const HomePage = () => (
   <>
     <SEO
       title="Moderna Themis Juris | Full-Service Law Firm, Hyderabad"
       description="Full-service law firm in Hyderabad: company law, M&A, intellectual property, tax, civil litigation, property, succession, banking, healthcare and food law."
+      structuredData={homeData}
     />
     <HeroSection />
     <Quote {...home.quote} featured />

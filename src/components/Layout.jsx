@@ -1,45 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import DisclaimerDialog from './DisclaimerDialog';
 import Footer from './Footer';
 import Navbar from './Navbar';
 import ScrollToTop from './ScrollToTop';
+import useConsent, { saveConsent } from './useConsent';
 import useReveal from './useReveal';
 
-const CONSENT_KEY = 'mtj-disclaimer-accepted';
 const DISCLAIMER_PATH = '/disclaimer';
 // Legal pages stay readable before the disclaimer is accepted.
 const UNGATED_PATHS = [DISCLAIMER_PATH, '/privacy-terms'];
-
-const readConsent = () => {
-  try {
-    return localStorage.getItem(CONSENT_KEY) === 'yes';
-  } catch {
-    return false;
-  }
-};
-
-const saveConsent = () => {
-  try {
-    localStorage.setItem(CONSENT_KEY, 'yes');
-  } catch {
-    // Storage is blocked: consent lasts until the page is reloaded.
-  }
-};
 
 const Layout = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const navigationType = useNavigationType();
-  const [accepted, setAccepted] = useState(readConsent);
+  const accepted = useConsent();
   const mainRef = useRef(null);
   useReveal();
   const pathname = location.pathname.replace(/(.)\/+$/, '$1');
   const previousPath = useRef(pathname);
   const handledKey = useRef(null);
 
-  const gated = !accepted && !UNGATED_PATHS.includes(pathname);
-  const declined = !accepted && pathname === DISCLAIMER_PATH;
+  const gated = accepted === false && !UNGATED_PATHS.includes(pathname);
+  const declined = accepted === false && pathname === DISCLAIMER_PATH;
 
   useEffect(() => {
     if (handledKey.current === location.key) return;
@@ -78,7 +62,6 @@ const Layout = () => {
 
   const agree = () => {
     saveConsent();
-    setAccepted(true);
     if (declined) navigate(location.state?.from ?? '/', { replace: true });
   };
 

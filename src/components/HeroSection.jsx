@@ -1,6 +1,6 @@
 import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
-import themis from '../assets/themis_blue.png';
+import themis from '../assets/themis-hero.webp';
 import { home } from '../content/home';
 import { CONTACT_PATH, PRACTICES_PATH, practicePath } from '../content/site';
 import Crest from './Crest';
@@ -30,7 +30,7 @@ const HeroSection = () => (
         <div className="hero-visual">
           <div>
             <Crest full label="Moderna Themis Juris crest" />
-            <img src={themis} alt="" width="600" height="338" />
+            <img src={themis} alt="" width="600" height="338" fetchPriority="high" />
           </div>
         </div>
       </div>
