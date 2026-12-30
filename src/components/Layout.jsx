@@ -64,8 +64,12 @@ const Layout = () => {
         !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       section.scrollIntoView({ behavior: animate ? 'smooth' : 'auto' });
       focus(section);
-      // Late-loading fonts change text height above the section.
-      if (isFirstLoad) document.fonts.ready.then(() => section.scrollIntoView());
+      // Late-loading fonts change text height above the section, also after a redirect.
+      if (!animate) {
+        document.fonts.ready.then(() => {
+          if (handledKey.current === location.key) section.scrollIntoView();
+        });
+      }
     } else if (!isFirstLoad) {
       window.scrollTo(0, 0);
       if (pathChanged) focus(mainRef.current);

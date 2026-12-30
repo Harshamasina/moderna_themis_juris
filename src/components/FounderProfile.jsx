@@ -1,10 +1,14 @@
+import portrait from '../assets/mahesh-kandula.webp';
+import portraitSmall from '../assets/mahesh-kandula-640.webp';
 import { founder } from '../content/founder';
 
 const FounderProfile = ({ children }) => (
   <div className="founder-grid">
     <div className="founder-portrait">
       <img
-        src="https://maheshkandula.com/mahesh_pic.png"
+        src={portrait}
+        srcSet={`${portraitSmall} 640w, ${portrait} 1024w`}
+        sizes="(min-width: 901px) 25rem, 22rem"
         alt="Portrait of Mahesh Kandula"
         className="founder-photo"
         width="1024"

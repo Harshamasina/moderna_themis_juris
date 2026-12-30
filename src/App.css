@@ -1452,6 +1452,28 @@ body:has(.disclaimer-dialog[open]) {
   }
 }
 
+/* ---------- Large monitors: type and layout scale up together ---------- */
+
+@media (min-width: 1700px) {
+  html {
+    font-size: 112.5%;
+  }
+
+  .container {
+    max-width: 80rem;
+  }
+}
+
+@media (min-width: 2200px) {
+  html {
+    font-size: 118.75%;
+  }
+
+  .container {
+    max-width: 84rem;
+  }
+}
+
 /* ---------- Tablets ---------- */
 
 @media (max-width: 900px) {
