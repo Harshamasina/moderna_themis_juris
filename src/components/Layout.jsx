@@ -1,14 +1,42 @@
-import { useEffect, useRef } from 'react';
-import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import DisclaimerDialog from './DisclaimerDialog';
 import Footer from './Footer';
 import Navbar from './Navbar';
 import ScrollToTop from './ScrollToTop';
 
+const CONSENT_KEY = 'mtj-disclaimer-accepted';
+const DISCLAIMER_PATH = '/disclaimer';
+// Legal pages stay readable before the disclaimer is accepted.
+const UNGATED_PATHS = [DISCLAIMER_PATH, '/privacy-terms'];
+
+const readConsent = () => {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === 'yes';
+  } catch {
+    return false;
+  }
+};
+
+const saveConsent = () => {
+  try {
+    localStorage.setItem(CONSENT_KEY, 'yes');
+  } catch {
+    // Storage is blocked: consent lasts until the page is reloaded.
+  }
+};
+
 const Layout = () => {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const navigate = useNavigate();
   const navigationType = useNavigationType();
+  const [accepted, setAccepted] = useState(readConsent);
   const mainRef = useRef(null);
+  const pathname = location.pathname.replace(/(.)\/+$/, '$1');
   const previousPath = useRef(pathname);
+
+  const gated = !accepted && !UNGATED_PATHS.includes(pathname);
+  const declined = !accepted && pathname === DISCLAIMER_PATH;
 
   useEffect(() => {
     if (previousPath.current === pathname) return;
@@ -16,20 +44,29 @@ const Layout = () => {
 
     // Back/forward keeps the browser's restored scroll position.
     if (navigationType !== 'POP') window.scrollTo(0, 0);
-    mainRef.current?.focus({ preventScroll: true });
-  }, [pathname, navigationType]);
+    if (!gated) mainRef.current?.focus({ preventScroll: true });
+  }, [pathname, navigationType, gated]);
+
+  const agree = () => {
+    saveConsent();
+    setAccepted(true);
+    if (declined) navigate(location.state?.from ?? '/', { replace: true });
+  };
+
+  const decline = () => navigate(DISCLAIMER_PATH, { state: { from: pathname } });
 
   return (
     <div className="app-background">
       <div className="gradient-overlay" />
-      <Navbar key={pathname} />
+      {!declined && <Navbar key={pathname} />}
       <div className="page">
-        <main ref={mainRef} tabIndex={-1} className="page-main">
-          <Outlet />
+        <main ref={mainRef} id="main" tabIndex={-1} className="page-main">
+          <Outlet context={{ declined, onAgree: agree }} />
         </main>
-        <Footer />
+        {!declined && <Footer />}
       </div>
       <ScrollToTop />
+      {gated && <DisclaimerDialog onAgree={agree} onDecline={decline} />}
     </div>
   );
 };

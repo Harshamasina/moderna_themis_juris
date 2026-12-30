@@ -8,12 +8,13 @@ import AlliedPage from './pages/AlliedPage';
 import ApproachPage from './pages/ApproachPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
+import DisclaimerPage from './pages/DisclaimerPage';
 import FounderPage from './pages/FounderPage';
 import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
-import PendingPage from './pages/PendingPage';
 import PracticeAreasPage from './pages/PracticeAreasPage';
 import PracticePage from './pages/PracticePage';
+import PrivacyTermsPage from './pages/PrivacyTermsPage';
 import SectorsPage from './pages/SectorsPage';
 
 const App = () => (
@@ -36,11 +37,8 @@ const App = () => (
         <Route path="/sectors" element={<SectorsPage />} />
         <Route path="/careers" element={<CareersPage />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/disclaimer" element={<PendingPage eyebrow="Legal" title="Disclaimer" />} />
-        <Route
-          path="/privacy-terms"
-          element={<PendingPage eyebrow="Legal" title="Privacy Policy & Terms of Use" />}
-        />
+        <Route path="/disclaimer" element={<DisclaimerPage />} />
+        <Route path="/privacy-terms" element={<PrivacyTermsPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

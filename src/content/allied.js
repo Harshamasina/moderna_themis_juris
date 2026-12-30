@@ -1,5 +1,5 @@
 export const allied = {
-  intro: 'Handled within the practices above, and listed here because clients search for them by name.',
+  intro: 'Handled within our practice areas, and listed here because clients search for them by name.',
   quote: {
     text: 'Privacy is the constitutional core of human dignity.',
     source: 'Justice D. Y. Chandrachud, K. S. Puttaswamy v Union of India (2017)',

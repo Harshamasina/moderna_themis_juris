@@ -21,7 +21,6 @@ export const careers = {
       'Assessing legal risks and claim quantification using applicable models and legal principles',
       'Handling arbitration/litigation end-to-end: discovery, claims, notices, pleadings, evidence, and arguments',
       'Drafting petitions challenging arbitral awards and related applications',
-      'Supporting business development by identifying opportunities and generating leads',
       'Creating legal content such as articles, alerts, and thought leadership pieces',
     ],
     prerequisites: [
