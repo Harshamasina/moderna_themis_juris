@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import { PRACTICES_PATH, practicePath, practices } from './content/site';
+import AboutPage from './pages/AboutPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
 import FounderPage from './pages/FounderPage';
@@ -15,7 +16,7 @@ const App = () => (
     <Routes>
       <Route element={<Layout />}>
         <Route path="/" element={<HomePage />} />
-        <Route path="/about" element={<PendingPage eyebrow="The Firm" title="About the Firm" />} />
+        <Route path="/about" element={<AboutPage />} />
         <Route path="/founder" element={<FounderPage />} />
         <Route path="/our-approach" element={<PendingPage eyebrow="The Firm" title="Our Approach" />} />
         <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
