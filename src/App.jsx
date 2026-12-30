@@ -1,7 +1,8 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
-import { PRACTICES_PATH, practicePath, practices } from './content/site';
+import { practices } from './content/practices';
+import { PRACTICES_PATH, practicePath } from './content/site';
 import AboutPage from './pages/AboutPage';
 import CareersPage from './pages/CareersPage';
 import ContactPage from './pages/ContactPage';
@@ -10,6 +11,7 @@ import HomePage from './pages/HomePage';
 import NotFoundPage from './pages/NotFoundPage';
 import PendingPage from './pages/PendingPage';
 import PracticeAreasPage from './pages/PracticeAreasPage';
+import PracticePage from './pages/PracticePage';
 
 const App = () => (
   <BrowserRouter>
@@ -20,11 +22,11 @@ const App = () => (
         <Route path="/founder" element={<FounderPage />} />
         <Route path="/our-approach" element={<PendingPage eyebrow="The Firm" title="Our Approach" />} />
         <Route path={PRACTICES_PATH} element={<PracticeAreasPage />} />
-        {practices.map(({ slug, title, tagline }) => (
+        {practices.map((practice) => (
           <Route
-            key={slug}
-            path={practicePath(slug)}
-            element={<PendingPage eyebrow="Practice Area" title={title} tagline={tagline} />}
+            key={practice.slug}
+            path={practicePath(practice.slug)}
+            element={<PracticePage practice={practice} />}
           />
         ))}
         <Route

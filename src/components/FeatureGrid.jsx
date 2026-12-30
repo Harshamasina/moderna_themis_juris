@@ -10,7 +10,7 @@ const FeatureGrid = ({ items, numbered = false }) => {
               {index + 1}
             </span>
           )}
-          <h3>{title}</h3>
+          <h3 className="card-title">{title}</h3>
           <p>{text}</p>
         </li>
       ))}

@@ -1,6 +1,14 @@
-const PageHeader = ({ eyebrow, title, children }) => (
+import { Link } from 'react-router-dom';
+
+const PageHeader = ({ eyebrow, eyebrowTo, title, children }) => (
   <header className="section-heading page-header">
-    <div className="eyebrow">{eyebrow}</div>
+    {eyebrowTo ? (
+      <Link className="eyebrow" to={eyebrowTo}>
+        {eyebrow}
+      </Link>
+    ) : (
+      <div className="eyebrow">{eyebrow}</div>
+    )}
     <h1>{title}</h1>
     {children && <p className="section-subtitle">{children}</p>}
   </header>
