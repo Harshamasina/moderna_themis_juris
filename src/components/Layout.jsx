@@ -34,18 +34,41 @@ const Layout = () => {
   const mainRef = useRef(null);
   const pathname = location.pathname.replace(/(.)\/+$/, '$1');
   const previousPath = useRef(pathname);
+  const handledKey = useRef(null);
 
   const gated = !accepted && !UNGATED_PATHS.includes(pathname);
   const declined = !accepted && pathname === DISCLAIMER_PATH;
 
   useEffect(() => {
-    if (previousPath.current === pathname) return;
+    if (handledKey.current === location.key) return;
+    const isFirstLoad = handledKey.current === null;
+    const pathChanged = previousPath.current !== pathname;
+    handledKey.current = location.key;
     previousPath.current = pathname;
 
+    const focus = (element) => !gated && element?.focus({ preventScroll: true });
+
     // Back/forward keeps the browser's restored scroll position.
-    if (navigationType !== 'POP') window.scrollTo(0, 0);
-    if (!gated) mainRef.current?.focus({ preventScroll: true });
-  }, [pathname, navigationType, gated]);
+    if (!isFirstLoad && navigationType === 'POP') {
+      if (pathChanged) focus(mainRef.current);
+      return;
+    }
+
+    const section = location.hash && document.getElementById(location.hash.slice(1));
+    if (section) {
+      const animate =
+        !isFirstLoad &&
+        !pathChanged &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({ behavior: animate ? 'smooth' : 'auto' });
+      focus(section);
+      // Late-loading fonts change text height above the section.
+      if (isFirstLoad) document.fonts.ready.then(() => section.scrollIntoView());
+    } else if (!isFirstLoad) {
+      window.scrollTo(0, 0);
+      if (pathChanged) focus(mainRef.current);
+    }
+  }, [location.key, location.hash, pathname, navigationType, gated]);
 
   const agree = () => {
     saveConsent();
@@ -53,7 +76,7 @@ const Layout = () => {
     if (declined) navigate(location.state?.from ?? '/', { replace: true });
   };
 
-  const decline = () => navigate(DISCLAIMER_PATH, { state: { from: pathname } });
+  const decline = () => navigate(DISCLAIMER_PATH, { state: { from: pathname + location.hash } });
 
   return (
     <div className="app-background">

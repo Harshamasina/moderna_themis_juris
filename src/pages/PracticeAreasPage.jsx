@@ -1,3 +1,4 @@
+import { FiArrowRight } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import ContactPrompt from '../components/ContactPrompt';
 import Maxim from '../components/Maxim';
@@ -25,6 +26,7 @@ const PracticeAreasPage = () => (
               <Link to={practicePath(slug)}>{title}</Link>
             </h2>
             <p>{summary}</p>
+            <FiArrowRight className="practice-arrow" aria-hidden="true" />
           </li>
         ))}
       </ul>

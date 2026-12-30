@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
 import { home } from '../content/home';
-import { PRACTICES_PATH } from '../content/site';
+import { CONTACT_PATH, PRACTICES_PATH, practicePath } from '../content/site';
 
 const HeroSection = () => (
   <section className="hero">
@@ -17,7 +17,7 @@ const HeroSection = () => (
             <Link className="primary-cta" to={PRACTICES_PATH}>
               Explore Practice Areas
             </Link>
-            <Link className="ghost-cta" to="/contact">
+            <Link className="ghost-cta" to={CONTACT_PATH}>
               Share Your Matter
             </Link>
           </div>
@@ -27,9 +27,11 @@ const HeroSection = () => (
         </div>
       </div>
       <ul className="hero-highlights">
-        {home.highlights.map((item) => (
-          <li key={item} className="pill">
-            {item}
+        {home.highlights.map(({ label, slug }) => (
+          <li key={slug}>
+            <Link className="pill pill-link" to={practicePath(slug)}>
+              {label}
+            </Link>
           </li>
         ))}
       </ul>

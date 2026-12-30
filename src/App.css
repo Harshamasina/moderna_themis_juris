@@ -516,15 +516,88 @@ a {
   list-style: none;
 }
 
-.practice-card {
-  position: relative;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+.practice-card.glass-card {
+  padding-bottom: 54px;
 }
 
-.practice-card:hover,
+.practice-arrow {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--brand-strong);
+  transition: transform 0.3s ease;
+}
+
+.practice-card:hover .practice-arrow,
+.practice-card:focus-within .practice-arrow {
+  transform: translateX(6px);
+}
+
+/* Shared card hover: a small lift, a firmer edge and an accent rule along the top. */
+.feature-grid > li,
+.practice-card,
+.list-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.feature-grid > li::before,
+.practice-card::before,
+.list-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--brand-strong), var(--brand));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
 .practice-card:focus-within {
-  transform: translateY(-4px);
-  border-color: rgba(56, 189, 242, 0.5);
+  border-color: rgba(31, 142, 194, 0.45);
+}
+
+.practice-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .feature-grid > li:hover,
+  .practice-card:hover,
+  .list-card:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.85);
+    border-color: rgba(31, 142, 194, 0.45);
+    box-shadow: 0 26px 56px rgba(8, 44, 71, 0.24);
+  }
+
+  .feature-grid > li:hover::before,
+  .practice-card:hover::before,
+  .list-card:hover::before {
+    transform: scaleX(1);
+  }
+}
+
+.pill-link {
+  display: inline-flex;
+  border: 1px solid transparent;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pill-link:hover,
+.pill-link:focus-visible {
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--brand-strong);
+}
+
+.founder-cta {
+  justify-self: start;
 }
 
 .practice-card a::after {
@@ -543,7 +616,9 @@ a {
   line-height: 1.5;
 }
 
-.section .list-card h2 {
+.section .list-card h2,
+.section .list-card h3 {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
   margin: 0 0 14px;
   font-size: 24px;
 }
@@ -643,8 +718,13 @@ body:has(.disclaimer-dialog[open]) {
   overflow-wrap: anywhere;
 }
 
-.page-main:focus {
+.page-main:focus,
+.section:focus {
   outline: none;
+}
+
+.section[id] {
+  scroll-margin-top: 128px;
 }
 
 .notice-actions {
@@ -758,6 +838,7 @@ body:has(.disclaimer-dialog[open]) {
 
 .founder-photo {
   width: 100%;
+  height: auto;
   border-radius: 12px;
   object-fit: cover;
   display: block;
@@ -1356,6 +1437,7 @@ body:has(.disclaimer-dialog[open]) {
   }
 
   .founder-portrait {
+    width: 100%;
     max-width: 340px;
     margin: 0 auto;
   }

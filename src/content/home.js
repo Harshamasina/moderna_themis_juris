@@ -1,15 +1,18 @@
 export const home = {
   intro:
     'A full-service law firm advising companies, founders, institutions and families across company law, civil litigation, intellectual property, taxation, property, succession, banking, contracts and mergers and acquisitions. We read the statute, the record and the science behind it — and we draft to be enforced.',
+  // Each label opens the practice page with this slug.
   highlights: [
-    'Company Law & NCLT',
-    'Mergers & Acquisitions',
-    'Intellectual Property',
-    'Taxation',
-    'Civil Litigation',
-    'Property & Succession',
-    'Banking & NI Act',
-    'Healthcare, Pharma & Food',
+    { label: 'Company Law & NCLT', slug: 'company-law' },
+    { label: 'Mergers & Acquisitions', slug: 'mergers-acquisitions' },
+    { label: 'Intellectual Property', slug: 'intellectual-property' },
+    { label: 'Taxation', slug: 'taxation' },
+    { label: 'Civil Litigation', slug: 'civil-disputes' },
+    { label: 'Property', slug: 'property-real-estate' },
+    { label: 'Succession', slug: 'succession-estate-planning' },
+    { label: 'Banking & NI Act', slug: 'banking-finance' },
+    { label: 'Healthcare & Pharma', slug: 'healthcare-life-sciences' },
+    { label: 'Food', slug: 'food-consumer-protection' },
   ],
   quote: {
     text: 'JUSTICE, social, economic and political; LIBERTY of thought, expression, belief, faith and worship; EQUALITY of status and of opportunity.',

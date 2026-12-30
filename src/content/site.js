@@ -6,6 +6,10 @@ export const CONTACT_EMAIL = 'info@modernathemisjurisopc.com';
 
 export const PRACTICES_PATH = '/practice-areas';
 
+// Sections of the home page.
+export const CONTACT_PATH = '/#contact';
+export const SECTORS_PATH = '/#sectors';
+
 export const practicePath = (slug) => `${PRACTICES_PATH}/${slug}`;
 
 export const navigation = [
@@ -28,7 +32,7 @@ export const navigation = [
       { to: '/allied-capabilities', label: 'Allied Capabilities' },
     ],
   },
-  { to: '/sectors', label: 'Sectors' },
+  { to: SECTORS_PATH, label: 'Sectors' },
   { to: '/careers', label: 'Careers' },
 ];
 
@@ -37,10 +41,10 @@ export const footerLinks = [
   { to: '/founder', label: 'Founder & Leadership' },
   { to: PRACTICES_PATH, label: 'Practice Areas' },
   { to: '/allied-capabilities', label: 'Allied Capabilities' },
-  { to: '/sectors', label: 'Sectors We Serve' },
+  { to: SECTORS_PATH, label: 'Sectors We Serve' },
   { to: '/our-approach', label: 'Our Approach' },
   { to: '/careers', label: 'Careers' },
-  { to: '/contact', label: 'Contact' },
+  { to: CONTACT_PATH, label: 'Contact' },
 ];
 
 export const legalLinks = [

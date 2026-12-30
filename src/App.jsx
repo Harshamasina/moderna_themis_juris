@@ -1,13 +1,12 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import './App.css';
 import Layout from './components/Layout';
 import { practices } from './content/practices';
-import { PRACTICES_PATH, practicePath } from './content/site';
+import { CONTACT_PATH, PRACTICES_PATH, SECTORS_PATH, practicePath } from './content/site';
 import AboutPage from './pages/AboutPage';
 import AlliedPage from './pages/AlliedPage';
 import ApproachPage from './pages/ApproachPage';
 import CareersPage from './pages/CareersPage';
-import ContactPage from './pages/ContactPage';
 import DisclaimerPage from './pages/DisclaimerPage';
 import FounderPage from './pages/FounderPage';
 import HomePage from './pages/HomePage';
@@ -15,7 +14,6 @@ import NotFoundPage from './pages/NotFoundPage';
 import PracticeAreasPage from './pages/PracticeAreasPage';
 import PracticePage from './pages/PracticePage';
 import PrivacyTermsPage from './pages/PrivacyTermsPage';
-import SectorsPage from './pages/SectorsPage';
 
 const App = () => (
   <BrowserRouter>
@@ -34,9 +32,9 @@ const App = () => (
           />
         ))}
         <Route path="/allied-capabilities" element={<AlliedPage />} />
-        <Route path="/sectors" element={<SectorsPage />} />
+        <Route path="/sectors" element={<Navigate to={SECTORS_PATH} replace />} />
         <Route path="/careers" element={<CareersPage />} />
-        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/contact" element={<Navigate to={CONTACT_PATH} replace />} />
         <Route path="/disclaimer" element={<DisclaimerPage />} />
         <Route path="/privacy-terms" element={<PrivacyTermsPage />} />
         <Route path="*" element={<NotFoundPage />} />

@@ -1,4 +1,5 @@
 import ContactPrompt from '../components/ContactPrompt';
+import FounderProfile from '../components/FounderProfile';
 import PageHeader from '../components/PageHeader';
 import Quote from '../components/Quote';
 import SEO from '../components/SEO';
@@ -18,24 +19,7 @@ const FounderPage = () => (
         target="_blank"
         rel="noreferrer"
       >
-        <div className="founder-grid">
-          <div className="founder-portrait">
-            <div className="portrait-frame">
-              <img
-                src="https://maheshkandula.com/mahesh_pic.png"
-                alt="Portrait of Mahesh Kandula"
-                className="founder-photo"
-              />
-            </div>
-            <div className="founder-meta">
-              <p className="founder-name">Mahesh Kandula</p>
-              <span>Founder</span>
-            </div>
-          </div>
-          <div className="founder-copy">
-            <p>{founder.body}</p>
-          </div>
-        </div>
+        <FounderProfile />
       </a>
     </section>
     <Quote {...founder.quote} />

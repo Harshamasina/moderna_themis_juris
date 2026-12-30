@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { FiChevronDown, FiMenu, FiX } from 'react-icons/fi';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import logo from '../assets/logo_fav.png';
-import { navigation } from '../content/site';
+import { CONTACT_PATH, navigation } from '../content/site';
 
 const isGroupActive = (group, pathname) =>
   group.links.some(({ to }) => pathname === to || pathname.startsWith(`${to}/`));
@@ -70,10 +70,12 @@ const Navbar = () => {
       >
         {navigation.map((item) => {
           if (!item.links) {
+            // NavLink ignores the hash, so a section link would look active on all of "/".
+            const ItemLink = item.to.includes('#') ? Link : NavLink;
             return (
-              <NavLink key={item.to} to={item.to} className="nav-link" onClick={closeAll}>
+              <ItemLink key={item.to} to={item.to} className="nav-link" onClick={closeAll}>
                 {item.label}
-              </NavLink>
+              </ItemLink>
             );
           }
 
@@ -106,12 +108,12 @@ const Navbar = () => {
             </div>
           );
         })}
-        <Link className="nav-mobile-cta" to="/contact" onClick={closeAll}>
+        <Link className="nav-mobile-cta" to={CONTACT_PATH} onClick={closeAll}>
           Contact
         </Link>
       </nav>
       <div className="nav-actions">
-        <Link className="nav-cta nav-cta-desktop" to="/contact" onClick={closeAll}>
+        <Link className="nav-cta nav-cta-desktop" to={CONTACT_PATH} onClick={closeAll}>
           Contact
         </Link>
         <button
